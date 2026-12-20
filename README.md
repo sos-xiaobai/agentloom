@@ -11,6 +11,13 @@
 >
 > 公开仓库：[github.com/sos-xiaobai/agentloom](https://github.com/sos-xiaobai/agentloom)
 
+<details>
+<summary><b>English overview</b> (full documentation is primarily in Chinese)</summary>
+
+**AgentLoom** is an observable, steerable, portable **multi-agent workflow control plane**. A host/Lead agent decomposes a task into a versioned, reusable workflow; AgentLoom executes it as an explicit cyclic graph with structured fork/join concurrency and human gates. Every sub-agent gets a deliberately assembled context packet instead of the parent transcript, and its claims only become facts after deterministic evidence grounding and independent verifier approval. Shared Skills and allowlisted MCP tools are exposed through one capability registry. Runs are durable (SQLite event log + snapshots + artifacts), live-projected over SSE, and fully controllable: pause, resume, cancel, steer (queue or interrupt-and-rerun), gate decisions and retry. The repo ships a working embedded-firmware evidence-loop demo, a zero-build Web console, 17 host-facing `loom_*` MCP tools, and an independent 172-test acceptance report. Runtime: Python 3.11 + PyYAML only. Start with `python scripts/run_demo.py --scenario all`; docs: [architecture](docs/architecture.md), [contracts](docs/contracts.md), [porting guide](docs/porting-guide.md), [verification report](docs/verification-report.md). Known limits: single-machine control plane, real LLM adapters not live-tested, prompt-injection mitigation is prompt/permission-level, at-least-once recovery. MIT licensed.
+
+</details>
+
 ![AgentLoom 架构总览](docs/assets/architecture.png)
 
 ## 这是什么
