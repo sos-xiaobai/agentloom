@@ -1,0 +1,44 @@
+AgentLoom NOTICE
+================
+
+AgentLoom is an independent, original implementation released under the MIT
+License (see LICENSE). It is not derived from the source code of any other
+agent framework.
+
+Inspiration and design discussion
+---------------------------------
+
+- DeepSeek Harness (DSH), https://github.com/deepseek-ai/deepseek-harness
+  Released under the MIT License. AgentLoom's design study of DSH concepts
+  (explicit context policy, event-sourced logs, workflow event isolation,
+  progressive skill disclosure, MCP, approval semantics) is documented in
+  docs/research/dsh-patterns.md. No DSH source code or runtime dependency is
+  included, and AgentLoom does not claim to be an official DSH component.
+
+Runtime dependencies
+--------------------
+
+AgentLoom's runtime requires only Python 3.11+ and PyYAML.
+
+- PyYAML, https://github.com/yaml/pyyaml — MIT License. Installed separately via
+  pip; not vendored in this repository.
+
+Optional development / screenshot dependencies
+-----------------------------------------------
+
+- websockets, https://github.com/python-websockets/websockets — BSD 3-Clause
+  License. Used only by scripts/capture_ui.py and the optional browser UI UAT;
+  installed via requirements-dev.txt and not part of the runtime.
+- Google Chrome / Microsoft Edge — used locally as a headless browser for
+  screenshots and UI tests; not distributed with this repository.
+
+Assets and demo data
+--------------------
+
+- All firmware, logs, issue reports, names and identifiers in examples/firmware/
+  are fictional and created for this project. They do not describe any real
+  product, customer or field incident.
+- The Web console uses system fonts and locally authored SVG/HTML/CSS/JS; it
+  loads no external scripts, fonts or stylesheets.
+- Screenshots under docs/assets/ were rendered from this project's own UI and
+  demo data.

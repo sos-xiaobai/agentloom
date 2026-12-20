@@ -1,0 +1,3 @@
+-r requirements.txt
+# 仅 scripts/capture_ui.py（Chrome/Edge CDP 截图与浏览器 UAT）需要；运行控制面与示例不需要。
+websockets>=12

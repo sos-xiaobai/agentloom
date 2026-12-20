@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="AgentLoom 任务控制台 — 多智能体工作流的实时可观测、可干预控制面">
+  <title>AgentLoom · 任务控制台</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <div class="app" id="app">
+    <!-- ───────────────────────── Top bar ───────────────────────── -->
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="AgentLoom 任务控制台首页">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
+            <defs>
+              <linearGradient id="bm-g" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#123c3a"/><stop offset="1" stop-color="#0b1c24"/>
+              </linearGradient>
+              <linearGradient id="bm-t" x1="7" y1="6" x2="25" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8ff2e0"/><stop offset="1" stop-color="#3cb8ad"/>
+              </linearGradient>
+            </defs>
+            <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#bm-g)" stroke="#2a6b64"/>
+            <path d="M8 8v16M12.4 7v18M15.8 8v16M19.2 7v18M22.6 8v16" stroke="url(#bm-t)" stroke-width="1.15" opacity=".38"/>
+            <path d="M6.5 12.4c6.5 6.9 12.6 7.8 19 6.1" stroke="url(#bm-t)" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M6.5 19.6c6.5-6.9 12.6-7.8 19-6.1" stroke="url(#bm-t)" stroke-width="2.1" stroke-linecap="round"/>
+            <circle cx="11" cy="16" r="2.5" fill="#0d2226" stroke="#8ff2e0" stroke-width="1.5"/>
+            <circle cx="21" cy="16" r="2.5" fill="#0d2226" stroke="#f0ba6b" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">AgentLoom</span>
+          <span class="brand__sub">任务控制台</span>
+        </span>
+      </a>
+
+      <div class="topbar__center">
+        <span class="topbar__rule" aria-hidden="true"></span>
+        <span class="topbar__ctx" id="topbarCtx">工作流控制面</span>
+        <span class="topbar__version" id="topbarVersion" hidden></span>
+      </div>
+
+      <div class="topbar__right">
+        <span class="pill pill--mock" id="mockBadge" hidden title="当前使用 web/mock_snapshot.json 离线数据（仅视觉回归用）">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17v.5"/></svg>
+          MOCK 数据
+        </span>
+        <span class="conn" id="connBadge" data-state="connecting" role="status" aria-live="polite">
+          <span class="conn__dot" aria-hidden="true"></span>
+          <span class="conn__text" id="connText">连接中…</span>
+        </span>
+        <button type="button" class="btn btn--primary btn--new" id="newRunBtn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          新建运行
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- ───────────────────────── Run rail ───────────────────────── -->
+      <aside class="rail" aria-label="运行列表">
+        <div class="rail__head">
+          <div class="rail__heading">
+            <span class="rail__title">运行记录</span>
+            <span class="count" id="runCount">0</span>
+          </div>
+          <button type="button" class="iconbtn" id="refreshRunsBtn" title="刷新运行列表" aria-label="刷新运行列表">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          </button>
+        </div>
+        <div class="rail__filters" id="runFilters" role="tablist" aria-label="按状态筛选运行">
+          <button type="button" class="rf is-active" data-filter="all" role="tab" aria-selected="true">全部</button>
+          <button type="button" class="rf" data-filter="active" role="tab" aria-selected="false">活跃</button>
+          <button type="button" class="rf" data-filter="blocked" role="tab" aria-selected="false">阻塞</button>
+          <button type="button" class="rf" data-filter="ended" role="tab" aria-selected="false">已结束</button>
+        </div>
+        <div class="rail__list" id="runList" aria-live="polite"></div>
+        <div class="rail__foot" id="railFoot">
+          <div class="rail__service" id="railService">
+            <span class="conn__dot" aria-hidden="true"></span>
+            <div class="rail__service-text">
+              <span class="rail__service-title">控制面</span>
+              <span class="rail__service-sub" id="railServiceSub">正在连接…</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ───────────────────────── Main ───────────────────────── -->
+      <main class="main" id="main">
+        <!-- Global loading / error / empty state -->
+        <section class="state-screen" id="stateScreen" hidden>
+          <div class="state-screen__inner" id="stateScreenInner"></div>
+        </section>
+
+        <div class="main__content" id="mainContent" hidden>
+          <!-- Run header -->
+          <section class="runhead card" id="runHead" aria-label="运行概况">
+            <div class="runhead__top">
+              <div class="runhead__ident">
+                <div class="runhead__eyebrow">
+                  <span class="status-pill" id="runStatusPill"><i class="dot"></i><span id="runStatusText">运行中</span></span>
+                  <span class="runhead__wf" id="runWorkflow"></span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <button type="button" class="runid" id="runIdBtn" title="复制运行 ID">
+                    <span id="runIdText" class="mono"></span>
+                    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  </button>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span class="runhead__created" id="runCreated"></span>
+                </div>
+                <h1 class="runhead__title" id="runTitle">—</h1>
+                <div class="runhead__sub" id="runSub"></div>
+              </div>
+
+              <div class="runhead__ops">
+                <div class="elapsed" title="总墙钟耗时（含等待人工审批与阻塞时间）">
+                  <div class="elapsed__label">总耗时
+                    <span class="elapsed__limit" id="elapsedLimit"></span>
+                  </div>
+                  <div class="elapsed__value mono" id="elapsedValue">00:00:00</div>
+                  <div class="elapsed__sub" id="elapsedSub"></div>
+                </div>
+                <div class="runhead__buttons" id="runControls">
+                  <button type="button" class="btn btn--ghost" id="pauseBtn" hidden>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                    <span>暂停</span>
+                  </button>
+                  <button type="button" class="btn btn--teal" id="resumeBtn" hidden>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></svg>
+                    <span>恢复运行</span>
+                  </button>
+                  <button type="button" class="btn btn--ghost" id="rerunBtn" hidden>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                    <span>再次运行</span>
+                  </button>
+                  <button type="button" class="btn btn--danger" id="cancelBtn" hidden>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                    <span>取消</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="runhead__bottom">
+              <div class="budgets" id="budgets"></div>
+              <div class="runhead__facts" id="runFacts"></div>
+            </div>
+          </section>
+
+          <!-- Result / status line for terminal runs -->
+          <section class="resultline" id="resultLine" hidden></section>
+
+          <!-- Blocker slot -->
+          <section class="blocker-slot" id="blockerSlot" hidden></section>
+
+          <!-- Workflow graph -->
+          <section class="graph-panel card" id="graphPanel" aria-label="工作流拓扑">
+            <header class="panel-head graph-head">
+              <div class="panel-head__left">
+                <span class="panel-head__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="12" r="2.4"/><circle cx="5" cy="18" r="2.4"/><path d="M7.4 6h3.2c3.8 0 3.8 6 6 6M7.4 18h3.2c3.8 0 3.8-6 6-6"/></svg>
+                </span>
+                <h2 class="panel-head__title">工作流拓扑</h2>
+                <span class="graph-head__stats" id="graphStats"></span>
+              </div>
+              <div class="graph-head__right">
+                <div class="legend" id="graphLegend" aria-label="图例">
+                  <span class="legend__item"><i class="lg lg--run"></i>运行中</span>
+                  <span class="legend__item"><i class="lg lg--wait"></i>等待人工</span>
+                  <span class="legend__item"><i class="lg lg--done"></i>已完成</span>
+                  <span class="legend__item"><i class="lg lg--fail"></i>失败</span>
+                  <span class="legend__item"><i class="lg lg--loop"></i>回边 / 循环</span>
+                </div>
+                <div class="zoomctl" role="group" aria-label="画布缩放">
+                  <button type="button" class="iconbtn iconbtn--sm" id="zoomOutBtn" title="缩小" aria-label="缩小">−</button>
+                  <button type="button" class="zoomctl__pct mono" id="zoomFitBtn" title="适应画布">100%</button>
+                  <button type="button" class="iconbtn iconbtn--sm" id="zoomInBtn" title="放大" aria-label="放大">+</button>
+                </div>
+              </div>
+            </header>
+            <div class="graph-canvas" id="graphCanvas" tabindex="0" aria-label="工作流图，可拖动画布或滚轮缩放">
+              <div class="graph-world" id="graphWorld">
+                <svg class="graph-edges" id="graphEdges" aria-hidden="true"></svg>
+                <div class="graph-nodes" id="graphNodes"></div>
+              </div>
+              <div class="graph-hint" id="graphHint">拖动平移 · 滚轮缩放 · 点击节点查看详情</div>
+            </div>
+          </section>
+
+          <!-- Lower detail row -->
+          <section class="lower" id="lower">
+            <!-- Node inspector -->
+            <section class="inspector card" id="inspector" aria-label="节点详情">
+              <header class="panel-head">
+                <div class="panel-head__left">
+                  <span class="panel-head__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg>
+                  </span>
+                  <h2 class="panel-head__title">节点详情</h2>
+                  <span class="panel-head__meta mono" id="inspectorMeta"></span>
+                </div>
+                <button type="button" class="iconbtn iconbtn--sm" id="inspectorLocateBtn" title="在图中定位选中节点" aria-label="在图中定位选中节点" hidden>
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+                </button>
+              </header>
+              <div class="panel-body" id="inspectorBody"></div>
+            </section>
+
+            <!-- Evidence ledger -->
+            <section class="ledger card" id="ledger" aria-label="证据账本">
+              <header class="panel-head">
+                <div class="panel-head__left">
+                  <span class="panel-head__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 7.7-8 9-4.6-1.3-8-4.5-8-9V6z"/><path d="M8.5 12.2l2.4 2.3 4.6-4.8"/></svg>
+                  </span>
+                  <h2 class="panel-head__title">证据账本</h2>
+                  <span class="panel-head__meta" id="ledgerMeta"></span>
+                </div>
+                <div class="ledger-head__right">
+                  <span class="ledger-help" title="只有 verified 的 claim 才能进入事实区；supported 仍需独立验证。">仅 verified 可作事实</span>
+                </div>
+              </header>
+              <div class="panel-body" id="ledgerBody"></div>
+            </section>
+
+            <!-- Events / artifacts -->
+            <section class="sidepanel card" id="sidePanel" aria-label="事件流与工件">
+              <header class="panel-head sidepanel__head">
+                <div class="sidetabs" role="tablist" aria-label="事件与工件">
+                  <button type="button" class="sidetab is-active" data-sidetab="events" role="tab" aria-selected="true">
+                    事件流 <span class="count" id="eventCount">0</span>
+                  </button>
+                  <button type="button" class="sidetab" data-sidetab="artifacts" role="tab" aria-selected="false">
+                    工件 <span class="count" id="artifactCount">0</span>
+                  </button>
+                </div>
+                <div class="sidepanel__tools">
+                  <button type="button" class="iconbtn iconbtn--sm" id="eventOrderBtn" title="切换事件排序：最新在前 / 时间正序" aria-label="切换事件排序">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>
+                  </button>
+                  <button type="button" class="iconbtn iconbtn--sm" id="eventBottomBtn" title="滚到最新事件" aria-label="滚到最新事件">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v14M6 12l6 6 6-6"/></svg>
+                  </button>
+                </div>
+              </header>
+              <div class="panel-body panel-body--side" id="sideBody"></div>
+            </section>
+          </section>
+
+          <!-- Steer composer -->
+          <section class="steerbar card" id="steerBar" aria-label="Steer 引导">
+            <div class="steerbar__label">
+              <span class="steerbar__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-7-7 18-2.5-8.5z"/><path d="M11.5 13.5L21 4"/></svg>
+              </span>
+              <span class="steerbar__title">引导 <span class="steerbar__en mono">STEER</span></span>
+              <span class="guardance-chip" id="guidanceChip" hidden></span>
+            </div>
+            <div class="steerbar__field">
+              <input type="text" id="steerInput" class="steerbar__input" autocomplete="off" spellcheck="false"
+                     placeholder="向后续上下文注入引导，例如：优先核对 UART ISR 的标志清除顺序…" aria-label="引导内容">
+              <button type="button" class="btn btn--teal btn--steer" id="steerSendBtn">
+                <span>发送引导</span>
+                <kbd>↵</kbd>
+              </button>
+            </div>
+            <label class="check steerbar__interrupt" id="steerInterruptWrap" title="仅运行中生效：取消当前在途步骤，并携带新引导以同一 token 重跑">
+              <input type="checkbox" id="steerInterrupt">
+              <span class="check__box" aria-hidden="true"></span>
+              <span>中断当前步骤并用引导重跑</span>
+            </label>
+            <div class="steerbar__error" id="steerError" hidden></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal-root" id="modalRoot" hidden></div>
+  <!-- Toasts -->
+  <div class="toast-root" id="toastRoot" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div style="padding:32px;color:#e6edf5;font-family:sans-serif">AgentLoom 任务控制台需要启用 JavaScript。</div>
+  </noscript>
+
+  <script src="./assets/graph.js"></script>
+  <script src="./assets/mock.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

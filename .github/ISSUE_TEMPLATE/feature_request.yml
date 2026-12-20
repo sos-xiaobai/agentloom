@@ -1,0 +1,40 @@
+name: Feature / adapter request
+description: Propose a capability, adapter, workflow template or design improvement
+title: "[feature] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / use case
+      description: What are you trying to do, and what blocks you today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: If it touches evidence, verifier permissions, budgets, human gates or control actions, state the invariants it must preserve.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Provider adapter
+        - Capability / MCP / Skills
+        - Workflow DSL / scheduler
+        - Evidence / context integrity
+        - Observability / Web UI
+        - Persistence / recovery
+        - Porting / production hardening
+        - Docs / examples
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional — existing workaround or other designs.

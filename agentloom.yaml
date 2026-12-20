@@ -1,0 +1,46 @@
+# AgentLoom 演示配置 —— 嵌入式缺陷定位（sensor-hub-revC / Issue #247）
+#
+# 一键启动：
+#   python -m agentloom serve --config agentloom.yaml
+# 然后打开 http://127.0.0.1:8765/ 。新运行表单里可选 firmware-defect-triage 或 minimal-review。
+# 也可用演示脚本（自动起临时端口/临时 data_dir，不污染 .agentloom）：
+#   python scripts/run_demo.py --scenario resolved
+# 所有相对路径都相对于本配置文件所在目录（仓库根）。
+#
+# Provider 说明：默认 mock 是 examples/firmware/mock_provider.py 提供的确定性 Provider，
+# 它会真实调用 firmware MCP 工具读取夹具、用返回的 artifact_id 与逐字 quote 构造 claims，
+# 不访问网络、不需要 API key。接入真实模型时，可按 docs/contracts.md 增加 internal provider
+# （openai_compatible），届时需设置对应环境变量（未设置时不要写进本配置，否则加载期会报错）。
+# 示例（注释掉，按需启用）：
+#   internal:
+#     type: openai_compatible
+#     base_url: ${INTERNAL_LLM_BASE_URL}
+#     api_key_env: INTERNAL_LLM_API_KEY
+#     model: ${INTERNAL_LLM_MODEL}
+#     timeout_s: 120
+
+server:
+  host: 127.0.0.1
+  port: 8765
+  # 需要 Bearer / X-AgentLoom-Token 鉴权时取消注释，并设置该环境变量：
+  # auth_token_env: AGENTLOOM_TOKEN
+
+data_dir: .agentloom
+workflows_dir: workflows
+skills_dir: skills
+default_provider: mock
+
+providers:
+  mock:
+    type: module
+    module: examples.firmware.mock_provider
+    class: FirmwareMockProvider
+
+mcp_servers:
+  # 只读的 firmware 夹具工具服务：repo.read / repo.search / log.timeline / code.find_symbol
+  # 由 capability-dev 的 stdio MCP client 按首次使用懒启动；python 会被替换为 sys.executable。
+  firmware:
+    command: [python, examples/firmware/mcp_server.py]
+    cwd: .
+    env: {}
+    # timeout_s: 30

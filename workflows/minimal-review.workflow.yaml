@@ -1,0 +1,145 @@
+# AgentLoom 最小教程工作流：带证据复核的文档审阅（4 个主路径节点 + 1 个异常终点）
+#
+#   review(agent, MCP 取证) --needs_rework--> revise(agent) --done--> review（环）
+#        \--approved--> review_gate(human_gate) --approve--> done(end) / --reject--> revise
+#   review / revise 执行失败 → failed_end(end, failed)。
+#
+# 用途：用 5 分钟看懂“节点 instructions + skills + capabilities 白名单 + output_schema + outcome 分支 +
+# 环 + human_gate + end”的最小组合。与 firmware-defect-triage 共用同一个 mock provider 与 firmware MCP 夹具：
+#   review 用 repo.read 读 config/uart_config.h 与 logs/field_uart_overflow.log，核对草稿是否把
+#   “16 字节 FIFO 深度不足”当成根因、是否超出证据；不通过则退回 revise 改成只陈述有依据的内容。
+# 运行：
+#   python -m agentloom validate workflows/minimal-review.workflow.yaml
+#   python -m agentloom run minimal-review --wait            # 服务已启动时自动停在 gate；再决定 gate 或脚本审批
+#   python scripts/run_demo.py --scenario minimal            # 演示脚本：自动批准 gate → completed
+
+schema_version: 1
+name: minimal-review
+version: 1
+title: 最小教程：带证据复核的草稿审阅（review ↔ revise → gate）
+description: >-
+  4 节点最小工作流：review 用 MCP 读取夹具并审阅草稿；不通过（needs_rework）则 revise 修订并回到 review；
+  通过（approved）后进入 human_gate，批准后抵达 end。演示 agent/tool 白名单、output_schema、循环、
+  human_gate 与 end，不含 fork/verifier。
+tags: [tutorial, minimal, review, human-in-the-loop]
+
+entry: review
+
+inputs:
+  draft:
+    type: string
+    required: false
+    description: 待审阅的结论草稿；默认是一段把 FIFO 深度不足当作根因、且用配置计算冒充实测的过度断言。
+    default: |
+      结论草稿：sensor-hub-revC 的 USART1 在 2 Mbaud 下丢包，根因是 16 字节 RX FIFO 深度不足。
+      依据：BRR=0x0032 说明波特率为 2 Mbaud；日志里 ore_detected 时 fifo_level=16。
+      建议直接换成更大的 FIFO 或降低波特率即可解决。
+
+policy:
+  max_steps: 12
+  max_visits_per_node: 4
+  max_agent_calls: 8
+  max_tokens: 40000
+  max_wall_seconds: 300
+  max_parallel: 2
+  no_progress_limit: 2
+  context_budget_tokens: 6000
+
+state:
+  draft_revised: false
+
+nodes:
+  - id: review
+    type: agent
+    title: 证据复核（审阅草稿）
+    role: evidence_reviewer
+    provider: mock
+    instructions: |
+      你是独立审阅者。请用 repo.read 读取 config/uart_config.h 与 logs/field_uart_overflow.log（可用 log.timeline 辅助），
+      核对「inputs.draft 或 state.revised_draft」中的断言是否有真实工件与逐字 quote 支撑、是否超出证据。
+      判定：
+      - 若草稿把 FIFO 深度写成根因、用配置计算冒充实测、或忽略日志反证 → outcome=needs_rework，
+        在 data.issues 里给出可执行的修订建议（不要只写“证据不足”）；
+      - 若修订稿只陈述被证据支持的结论（区分“按配置计算”与“实测”，不把假设当结论）→ outcome=approved。
+      不通过时在 issues 中写明需要改什么；通过时 issues 置空。
+    skills: [firmware-evidence, evidence-review]
+    capabilities:
+      - mcp:firmware/repo.read
+      - mcp:firmware/log.timeline
+    output_schema:
+      type: object
+      required: [decision, issues]
+      properties:
+        decision: {type: string, enum: [needs_rework, approved]}
+        issues: {type: array, items: {type: string}}
+        checked_files: {type: array, items: {type: string}}
+    timeout_s: 45
+    max_attempts: 2
+    backoff_s: 0.2
+    context_artifact_chars: 700
+    next:
+      needs_rework: revise
+      approved: review_gate
+      error: failed_end
+
+  - id: revise
+    type: agent
+    title: 按审阅意见修订草稿
+    role: draft_reviser
+    provider: mock
+    instructions: |
+      根据上一轮 review 的 issues 与真实工件修订草稿：
+      - 删除没有证据支撑的根因断言（例如“FIFO 深度不足是根因”）；
+      - 区分“按配置计算”与“实测”，只写能被 quote 支撑的陈述；
+      - 把仍待验证的解释明确标为 hypothesis / 待验证项。
+      把修订稿写入 data.revised_draft 与 state_patch.revised_draft，并置 state_patch.draft_revised=true，
+      outcome=done 回到 review 复核。
+    skills: [firmware-evidence]
+    capabilities:
+      - mcp:firmware/repo.read
+      - mcp:firmware/repo.search
+    output_schema:
+      type: object
+      required: [revised_draft, changes]
+      properties:
+        revised_draft: {type: string}
+        changes: {type: array, items: {type: string}}
+    timeout_s: 45
+    max_attempts: 2
+    backoff_s: 0.2
+    context_artifact_chars: 600
+    next:
+      done: review
+      error: failed_end
+
+  - id: review_gate
+    type: human_gate
+    title: 人工确认审阅结果
+    prompt: |
+      审阅者已通过修订稿（review ↔ revise 循环已收敛）。请确认是否接受修订稿：
+
+      {{ state.revised_draft }}
+
+      选择 approve 接受并结束，或 reject 退回 revise 继续修订（可填写意见）。
+    decisions:
+      - id: approve
+        label: 接受并完成
+        description: 接受修订稿，结束本次最小审阅。
+      - id: reject
+        label: 退回修订
+        description: 退回 revise 重新修订（可在意见中说明）。
+    next:
+      approve: done
+      reject: revise
+
+  - id: done
+    type: end
+    title: 审阅完成
+    status: completed
+    summary: "最小审阅流程完成：草稿经 review ↔ revise 修订并通过人工确认（run {{ run_id }}）。"
+
+  - id: failed_end
+    type: end
+    title: 异常终止
+    status: failed
+    summary: "最小审阅流程在执行失败时终止，请查看事件流中的错误信息。"

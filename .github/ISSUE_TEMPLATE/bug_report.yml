@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible defect (not a security vulnerability — see SECURITY.md)
+title: "[bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please **do not** include real API keys, internal hostnames, customer data or unsanitized logs.
+        For security vulnerabilities, use GitHub Security Advisories instead of a public issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Expected vs actual behavior, with exact error codes/messages if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Workflow YAML/spec snippet, CLI/API commands, or a failing test name. A minimal runnable example is best.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Run snapshot / events (sanitized)
+      description: Relevant blocker, claim status, event types or attempt errors. Remove sensitive data first.
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: "v0.1.0 or commit hash"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "OS, Python, Provider type (mock / openai_compatible / internal), Chrome version for UI issues"
+    validations:
+      required: true

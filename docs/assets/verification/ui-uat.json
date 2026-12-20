@@ -1,0 +1,22 @@
+{
+  "base_url": "http://127.0.0.1:57009",
+  "resolved_run": "run_7fb94f6933f8",
+  "blocked_run_before": "run_abc826708a0c",
+  "blocked_run_final_status": "completed",
+  "decision_comment": "UAT 验证：证据链与日志一致，批准生成最终报告。",
+  "steer_message": "UAT-STEER: 请优先引用 uart.log 的 ORE 时间线与 DMA 寄存器证据。",
+  "new_run": "run_1a94ffc950bf",
+  "new_run_inputs": {
+    "draft": "UAT 新运行：请评审这段最小化的问题单并给出结论。"
+  },
+  "console_errors": [],
+  "screenshots": [
+    "docs/assets/verification/uat-completed.png",
+    "docs/assets/verification/uat-inspector.png",
+    "docs/assets/verification/uat-artifacts.png",
+    "docs/assets/verification/uat-blocked-gate.png",
+    "docs/assets/verification/uat-steered.png",
+    "docs/assets/verification/uat-approved.png",
+    "docs/assets/verification/uat-newrun.png"
+  ]
+}

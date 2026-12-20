@@ -1,0 +1,314 @@
+{
+  "started_at": "2026-12-19T18:11:36+00:00",
+  "args": {
+    "base_url": "http://127.0.0.1:8766",
+    "completed_run": null,
+    "blocked_run": null,
+    "stuck_run": null,
+    "out_dir": "E:\\Deespseek_Harness\\super_agent\\docs\\assets",
+    "width": 1600,
+    "height": 1000,
+    "dsf": 2.0,
+    "also_1440": false,
+    "mock": false,
+    "skip_shots": true,
+    "skip_extras": false,
+    "uat": true,
+    "write_mock": null,
+    "json_report": "C:\\usertemp\\AppData\\Local\\Temp\\loom_uat_final3.json",
+    "chrome": null,
+    "no_console_gate": false
+  },
+  "shots": [],
+  "console": {
+    "exceptions": [],
+    "errors": [],
+    "warnings": []
+  },
+  "uat": {
+    "checks": [
+      {
+        "name": "首页自动载入运行控制台（SSE 已连接）",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "运行列表渲染条目",
+        "ok": true,
+        "detail": "runcards=16"
+      },
+      {
+        "name": "顶栏显示真实版本/品牌",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "?run= 深链选中 completed run",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "运行状态为 completed",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "工作流图渲染节点与边",
+        "ok": true,
+        "detail": "nodes=12, edges=19"
+      },
+      {
+        "name": "图含回边（循环弧线）标签",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "完成态显示结果行与耗时/预算",
+        "ok": true,
+        "detail": "elapsed=0.38s"
+      },
+      {
+        "name": "点击节点 → 右侧节点详情切换",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "节点详情显示 instructions / skills / capabilities",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "attempts 与 Context manifest 已渲染",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "manifest 含 token 预算 / 分项 / 技能 / 工具 / 事实计数 / 裁剪",
+        "ok": true,
+        "detail": "manifest chars=478"
+      },
+      {
+        "name": "点击 attempt 行可展开历史尝试",
+        "ok": true,
+        "detail": "open 1 → 2"
+      },
+      {
+        "name": "切换节点 → 详情同步为 report",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "证据账本渲染 claim 卡片",
+        "ok": true,
+        "detail": "claims=11"
+      },
+      {
+        "name": "证据账本筛选「已拒绝」",
+        "ok": true,
+        "detail": "count=2"
+      },
+      {
+        "name": "证据账本恢复「全部」并分组",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "冲突声明：claim 卡片显示冲突提示 / 冲突筛选 / 跳转链接",
+        "ok": true,
+        "detail": "conflict cards=2"
+      },
+      {
+        "name": "证据账本筛选「冲突」只保留冲突 claim",
+        "ok": true,
+        "detail": "claims=2"
+      },
+      {
+        "name": "冲突测试后客户端快照恢复（无残留 conflicts_with）",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "证据 artifact 链接 → 弹窗加载工件正文",
+        "ok": true,
+        "detail": "title=config/uart_config.h, content=2333 chars"
+      },
+      {
+        "name": "Esc 关闭工件弹窗",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "工件 tab 列出 artifacts",
+        "ok": true,
+        "detail": "artifacts=17"
+      },
+      {
+        "name": "事件流渲染全部事件（含 SSE 合并）",
+        "ok": true,
+        "detail": "events=124"
+      },
+      {
+        "name": "事件排序切换为时间正序（首条 #1）",
+        "ok": true,
+        "detail": "first=#1"
+      },
+      {
+        "name": "新建运行弹窗列出模板与 inputs 表单",
+        "ok": true,
+        "detail": "bug_report, scenario, log_file"
+      },
+      {
+        "name": "enum 输入渲染为下拉选项 normal/stuck/steer",
+        "ok": true,
+        "detail": "['normal', 'stuck', 'steer']"
+      },
+      {
+        "name": "提交新建运行 → 自动选中新 run",
+        "ok": true,
+        "detail": "run_e624d500cae3"
+      },
+      {
+        "name": "新建 run 走到循环上限阻塞（loop_limit_exceeded）",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "新建 run 的标题 / bug_report 输入生效",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "blocked 时顶栏：暂停隐藏、取消可见、恢复/再次运行隐藏",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "补充引导 + 重试 → 进入 human_gate 阻塞",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "重试引导进入 guidance 并显示注入计数",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "human gate 展示 prompt / 决策按钮 / 意见输入",
+        "ok": true,
+        "detail": "options=2"
+      },
+      {
+        "name": "切换决策选项保留已输入意见",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "提交批准 → 运行 completed",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "完成态：结果行、已完成 pill、再次运行按钮；暂停/取消隐藏",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "完成后 steer 输入禁用",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "左侧列表选中项状态同步为已完成",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "运行中发送 Steer → guidance 入账并显示计数",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Steer 输入框成功后清空",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Steer 后运行推进到 gate（或完成）",
+        "ok": true,
+        "detail": "{'status': 'blocked', 'interrupted': True, 'interruptedEvents': 2, 'guidance': 1}"
+      },
+      {
+        "name": "引导进入 Context / 账本（guidance>0，含 guidance.added 事件）",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "中断重跑观测：interrupt 事件 / interrupted attempt",
+        "ok": true,
+        "detail": "interrupted=True, events=2"
+      },
+      {
+        "name": "Steer 场景 gate 批准 → completed",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "运行中顶栏：暂停可见、恢复隐藏、取消可见",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "点击暂停 → 请求进入 pause_requested，在途收尾后 paused",
+        "ok": true,
+        "detail": "status=paused"
+      },
+      {
+        "name": "暂停态：暂停隐藏、恢复可见、取消可见、steer 可用、中断选项禁用",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "点击恢复 → 运行继续",
+        "ok": true,
+        "detail": "status=running"
+      },
+      {
+        "name": "取消按钮 → 弹出确认对话框",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "确认取消 → run cancelled",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "取消态：结果行/已取消 pill；暂停/取消隐藏、再次运行可见、steer 禁用",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "取消后阻塞卡片消失",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "用示例数据启动 → 新 run 采用工作流默认标题 / 默认 inputs",
+        "ok": true,
+        "detail": "嵌入式缺陷定位与证据闭环（USART1 高吞吐偶发丢包）"
+      },
+      {
+        "name": "示例 run 进入 human_gate 阻塞并展示审批卡片",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "浏览器 console 无 error / 未捕获异常",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "error": null
+  },
+  "finished_at": "2026-12-19T18:11:52+00:00"
+}

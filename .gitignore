@@ -1,0 +1,26 @@
+# AgentLoom 运行数据（SQLite、事件、工件）
+.agentloom/
+*.db
+*.db-wal
+*.db-shm
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+
+# Local recovery records from workspace setup
+.acl-recovery/
+
+# Release artifacts / local verification output
+dist/
+.verify-results.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

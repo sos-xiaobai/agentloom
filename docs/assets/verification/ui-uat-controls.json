@@ -1,0 +1,13 @@
+{
+  "run_paused_then_resumed": "run_87c958bb7af5",
+  "run_cancelled": "run_ba1154737fb8",
+  "pause_observed": "已暂停 (API+UI)",
+  "resume_observed": "已完成 (API+UI)",
+  "cancel_observed": "已取消 (API+UI)",
+  "console_errors": [],
+  "screenshots": [
+    "docs/assets/verification/uat-paused.png",
+    "docs/assets/verification/uat-resumed-completed.png",
+    "docs/assets/verification/uat-cancelled.png"
+  ]
+}

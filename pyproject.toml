@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentloom"
+version = "0.1.0"
+description = "AgentLoom — observable, steerable, portable multi-agent workflow control plane"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+agentloom = "agentloom.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agentloom*"]

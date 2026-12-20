@@ -1,0 +1,1328 @@
+{
+  "ok": true,
+  "scenarios": [
+    {
+      "scenario": "resolved",
+      "ok": true,
+      "run_id": "run_7fc3df7528c4",
+      "workflow": "firmware-defect-triage",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "运行停在 human_gate（status=blocked 且有 open gate blocker）",
+          "ok": true,
+          "detail": "status=blocked; blockers=human_gate[review_gate]: 请审阅证据账本与根因后做出决定（查看左侧/右侧的 claims 与 artifacts 更完整）：\n- 批准（approve）：认可已验证的证据链与根因，进入 report 生成最终报告（报告只引用 verified 事实）；\n- 退回（reject）：回到 synthesize 修订，请在意见中写明还缺哪条证据或哪条结论需要收窄。\n\n当前候选根因（仅当证据账本中已标记 verified 才可作为事实）：\n根因是 USART1 IDLE 收尾路径的优先级反转忙等：USART1_IRQHandler（NVIC 优先级 5）在 uart_rx_commit_tail() 中等待 g_rx_window_epoch 变化（上限 UART_TC_SETTLE_TIMEOUT_US=2000 µs），而该 epoch 只由优先级 6 的 DMA1_Stream0_IRQHandler 在 uart_rx_close_window() 中递增；USART1 ISR 抢占 DMA ISR 后 TC 处理无法运行，忙等必然超时。normal 模式 DMA 在 TC 后停止，16 字节 FIFO 约 80 µs 即满，约 1.9–2 ms 的停流窗口造成 ORE 并连续丢失 6–7 帧（日志 3 次 idle_commit→idle_wait_tc_timeout→ore_detected→frame_drop，ore=3 与 idle_wait_tc_timeouts=3 一致）。\n\n提示：被 verifier 拒绝的假设（如“FIFO 深度不足”）只能出现在报告的“已排除”区，不能当事实引用。\n场景：normal；验证轮次：2。\n"
+        },
+        {
+          "name": "gate 提供 approve 与 reject 两个选项",
+          "ok": true,
+          "detail": "options=['approve', 'reject']"
+        },
+        {
+          "name": "review_gate 节点状态 waiting",
+          "ok": true,
+          "detail": "waiting"
+        },
+        {
+          "name": "gate prompt 提示批准/退回并展示候选根因",
+          "ok": true,
+          "detail": "prompt_chars=720"
+        },
+        {
+          "name": "gate 前已发生真实环回：synthesize visits >= 2",
+          "ok": true,
+          "detail": "synthesize_visits=2"
+        },
+        {
+          "name": "gate 前 verify_claims visits >= 2",
+          "ok": true,
+          "detail": "verify_visits=2"
+        },
+        {
+          "name": "gate 时账本 verified >= 2 且 rejected >= 1",
+          "ok": true,
+          "detail": "verified=9 rejected=2"
+        },
+        {
+          "name": "gate 时正确根因已 verified",
+          "ok": true,
+          "detail": "root_cause verified?"
+        },
+        {
+          "name": "gate 时错误 FIFO 根因已 rejected（不残留为 supported/verified）",
+          "ok": true,
+          "detail": "wrong root rejected"
+        },
+        {
+          "name": "gate 时没有遗留 supported claim 待处理",
+          "ok": true,
+          "detail": "supported=0"
+        },
+        {
+          "name": "gate 时报告尚未生成（无最终报告工件 / run.result 为空）",
+          "ok": true,
+          "detail": "final report must not exist before approval"
+        },
+        {
+          "name": "运行状态 completed",
+          "ok": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "至少一次真实环回：synthesize visits >= 2",
+          "ok": true,
+          "detail": "synthesize_visits=2"
+        },
+        {
+          "name": "至少一次真实环回：verify_claims visits >= 2",
+          "ok": true,
+          "detail": "verify_visits=2"
+        },
+        {
+          "name": "账本 rejected >= 1",
+          "ok": true,
+          "detail": "rejected=2"
+        },
+        {
+          "name": "账本 verified >= 2",
+          "ok": true,
+          "detail": "verified=9"
+        },
+        {
+          "name": "run.result 已写入",
+          "ok": true,
+          "detail": "dict"
+        },
+        {
+          "name": "result.verified_claims 全部 status=verified 且非空",
+          "ok": true,
+          "detail": "n=9"
+        },
+        {
+          "name": "result.verified_claims 与快照账本一致",
+          "ok": true,
+          "detail": "result=9 snapshot=9"
+        },
+        {
+          "name": "verified 与 unverified / rejected 无交集（只有 verified 进入事实区）",
+          "ok": true,
+          "detail": "overlap=[]"
+        },
+        {
+          "name": "所有 verified claim 的每条证据均为 grounded",
+          "ok": true,
+          "detail": "bad=[]"
+        },
+        {
+          "name": "正确根因（优先级反转 + g_rx_window_epoch）已 verified",
+          "ok": true,
+          "detail": "count=1"
+        },
+        {
+          "name": "错误 FIFO 根因被 rejected 且未进入 verified_claims",
+          "ok": true,
+          "detail": "rejected=1 verified=0"
+        },
+        {
+          "name": "FIFO 深度 hypothesis 已被 rejected",
+          "ok": true,
+          "detail": "fifo_depth in rejected_claims"
+        },
+        {
+          "name": "contributing_ore 已 verified（放大因素）",
+          "ok": true,
+          "detail": "contributing_ore in verified_claims"
+        },
+        {
+          "name": "线索 claim `isr_priority` 已 verified",
+          "ok": true,
+          "detail": "key=isr_priority"
+        },
+        {
+          "name": "线索 claim `idle_busy_wait` 已 verified",
+          "ok": true,
+          "detail": "key=idle_busy_wait"
+        },
+        {
+          "name": "线索 claim `dma_epoch` 已 verified",
+          "ok": true,
+          "detail": "key=dma_epoch"
+        },
+        {
+          "name": "线索 claim `baud_integrity` 已 verified",
+          "ok": true,
+          "detail": "key=baud_integrity"
+        },
+        {
+          "name": "线索 claim `drop_correlation` 已 verified",
+          "ok": true,
+          "detail": "key=drop_correlation"
+        },
+        {
+          "name": "线索 claim `fifo_refuted` 已 verified",
+          "ok": true,
+          "detail": "key=fifo_refuted"
+        },
+        {
+          "name": "线索 claim `ore_clear_latency` 已 verified",
+          "ok": true,
+          "detail": "key=ore_clear_latency"
+        },
+        {
+          "name": "result.data.report_markdown 存在且为完整报告（>=2000 字符）",
+          "ok": true,
+          "detail": "chars=14597"
+        },
+        {
+          "name": "报告长度在演示预期范围内（2000–16000 字符）",
+          "ok": true,
+          "detail": "chars=14597"
+        },
+        {
+          "name": "run.result.data.report_markdown 未被截断且以报告标题开头",
+          "ok": true,
+          "detail": "chars=14597"
+        },
+        {
+          "name": "报告 verified_claim_ids 与 facts.verified 一致",
+          "ok": true,
+          "detail": "report=9 ledger=9"
+        },
+        {
+          "name": "报告 rejected_claim_ids 与 facts.rejected 一致",
+          "ok": true,
+          "detail": "report=2 ledger=2"
+        },
+        {
+          "name": "报告含 结论/证据链/已排除/修复建议/残余风险/审批记录 六节",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "报告事实区不含“根因是 RX FIFO 深度不足”",
+          "ok": true,
+          "detail": "wrong root must only be in excluded section"
+        },
+        {
+          "name": "被拒 FIFO 根因仅出现在“已排除的假设”区",
+          "ok": true,
+          "detail": "wrong root present in section 3"
+        },
+        {
+          "name": "报告含逐字 quote 与 locator（源码 + 日志）",
+          "ok": true,
+          "detail": "quotes + locators"
+        },
+        {
+          "name": "报告含根因 claim id 与修复验证判据",
+          "ok": true,
+          "detail": "fix criteria"
+        },
+        {
+          "name": "kind=report 工件存在",
+          "ok": true,
+          "detail": "id=art_eb20b543a21e"
+        },
+        {
+          "name": "报告工件正文与 run.result.data.report_markdown 完全一致",
+          "ok": true,
+          "detail": "artifact=14597 chars vs data=14597 chars"
+        },
+        {
+          "name": "usage.tokens > 0",
+          "ok": true,
+          "detail": "tokens=70388 (in=49863 out=20525)"
+        },
+        {
+          "name": "usage.agent_calls >= 8",
+          "ok": true,
+          "detail": "agent_calls=8"
+        },
+        {
+          "name": "usage.wall_ms 已记录",
+          "ok": true,
+          "detail": "wall_ms=535"
+        },
+        {
+          "name": "usage.steps >= 10",
+          "ok": true,
+          "detail": "steps=11"
+        },
+        {
+          "name": "事件流含 claim.rejected >= 1",
+          "ok": true,
+          "detail": "count=2"
+        },
+        {
+          "name": "事件流含 claim.verified >= 2",
+          "ok": true,
+          "detail": "count=9"
+        },
+        {
+          "name": "事件流含 run.completed >= 1",
+          "ok": true,
+          "detail": "count=1"
+        },
+        {
+          "name": "事件流含 synthesize 的多次 node.started（>=2）",
+          "ok": true,
+          "detail": "loop visible in events"
+        },
+        {
+          "name": "人工审批记录含 approve 与意见",
+          "ok": true,
+          "detail": "decisions=1"
+        },
+        {
+          "name": "事件流含 decision.recorded",
+          "ok": true,
+          "detail": "count=1"
+        },
+        {
+          "name": "批准后最终状态为 completed",
+          "ok": true,
+          "detail": "status=completed"
+        }
+      ],
+      "metrics": {
+        "status": "completed",
+        "synthesize_visits": 2,
+        "verify_visits": 2,
+        "review_visits": 0,
+        "revise_visits": 0,
+        "verified": 9,
+        "rejected": 2,
+        "supported_unverified": 0,
+        "hypothesis": 0,
+        "tokens": 70388,
+        "input_tokens": 49863,
+        "output_tokens": 20525,
+        "agent_calls": 8,
+        "tool_calls": 29,
+        "steps": 11,
+        "wall_ms": 535,
+        "events": 124
+      },
+      "report": {
+        "artifact_id": "art_eb20b543a21e",
+        "chars": 14597
+      },
+      "verified_keys": [
+        "baud_integrity",
+        "contributing_ore",
+        "dma_epoch",
+        "drop_correlation",
+        "fifo_refuted",
+        "idle_busy_wait",
+        "isr_priority",
+        "ore_clear_latency",
+        "root_cause"
+      ],
+      "gate": {
+        "approved": true,
+        "comment": "证据链与日志时间线一致，批准生成报告。"
+      },
+      "notes": "真实环回 1 次：synthesize 第 1 轮错误根因被 verifier rejected，第 2 轮修订后 verified → 人工批准 → report → finish。"
+    },
+    {
+      "scenario": "blocked-at-gate",
+      "ok": true,
+      "run_id": "run_32ed998bdb7c",
+      "workflow": "firmware-defect-triage",
+      "status": "blocked",
+      "checks": [
+        {
+          "name": "运行停在 human_gate（status=blocked 且有 open gate blocker）",
+          "ok": true,
+          "detail": "status=blocked; blockers=human_gate[review_gate]: 请审阅证据账本与根因后做出决定（查看左侧/右侧的 claims 与 artifacts 更完整）：\n- 批准（approve）：认可已验证的证据链与根因，进入 report 生成最终报告（报告只引用 verified 事实）；\n- 退回（reject）：回到 synthesize 修订，请在意见中写明还缺哪条证据或哪条结论需要收窄。\n\n当前候选根因（仅当证据账本中已标记 verified 才可作为事实）：\n根因是 USART1 IDLE 收尾路径的优先级反转忙等：USART1_IRQHandler（NVIC 优先级 5）在 uart_rx_commit_tail() 中等待 g_rx_window_epoch 变化（上限 UART_TC_SETTLE_TIMEOUT_US=2000 µs），而该 epoch 只由优先级 6 的 DMA1_Stream0_IRQHandler 在 uart_rx_close_window() 中递增；USART1 ISR 抢占 DMA ISR 后 TC 处理无法运行，忙等必然超时。normal 模式 DMA 在 TC 后停止，16 字节 FIFO 约 80 µs 即满，约 1.9–2 ms 的停流窗口造成 ORE 并连续丢失 6–7 帧（日志 3 次 idle_commit→idle_wait_tc_timeout→ore_detected→frame_drop，ore=3 与 idle_wait_tc_timeouts=3 一致）。\n\n提示：被 verifier 拒绝的假设（如“FIFO 深度不足”）只能出现在报告的“已排除”区，不能当事实引用。\n场景：normal；验证轮次：2。\n"
+        },
+        {
+          "name": "gate 提供 approve 与 reject 两个选项",
+          "ok": true,
+          "detail": "options=['approve', 'reject']"
+        },
+        {
+          "name": "review_gate 节点状态 waiting",
+          "ok": true,
+          "detail": "waiting"
+        },
+        {
+          "name": "gate prompt 提示批准/退回并展示候选根因",
+          "ok": true,
+          "detail": "prompt_chars=720"
+        },
+        {
+          "name": "gate 前已发生真实环回：synthesize visits >= 2",
+          "ok": true,
+          "detail": "synthesize_visits=2"
+        },
+        {
+          "name": "gate 前 verify_claims visits >= 2",
+          "ok": true,
+          "detail": "verify_visits=2"
+        },
+        {
+          "name": "gate 时账本 verified >= 2 且 rejected >= 1",
+          "ok": true,
+          "detail": "verified=9 rejected=2"
+        },
+        {
+          "name": "gate 时正确根因已 verified",
+          "ok": true,
+          "detail": "root_cause verified?"
+        },
+        {
+          "name": "gate 时错误 FIFO 根因已 rejected（不残留为 supported/verified）",
+          "ok": true,
+          "detail": "wrong root rejected"
+        },
+        {
+          "name": "gate 时没有遗留 supported claim 待处理",
+          "ok": true,
+          "detail": "supported=0"
+        },
+        {
+          "name": "gate 时报告尚未生成（无最终报告工件 / run.result 为空）",
+          "ok": true,
+          "detail": "final report must not exist before approval"
+        }
+      ],
+      "metrics": {
+        "status": "blocked",
+        "synthesize_visits": 2,
+        "verify_visits": 2,
+        "review_visits": 0,
+        "revise_visits": 0,
+        "verified": 9,
+        "rejected": 2,
+        "supported_unverified": 0,
+        "hypothesis": 0,
+        "tokens": 55062,
+        "input_tokens": 42216,
+        "output_tokens": 12846,
+        "agent_calls": 7,
+        "tool_calls": 29,
+        "steps": 10,
+        "wall_ms": 267,
+        "events": null
+      },
+      "gate": {
+        "blocker_id": "blk_07d262515a",
+        "node_id": "review_gate",
+        "options": [
+          {
+            "id": "approve",
+            "label": "批准并生成报告"
+          },
+          {
+            "id": "reject",
+            "label": "退回补充证据"
+          }
+        ],
+        "prompt_chars": 720,
+        "approved": false
+      },
+      "notes": "尚未审批：run 停在 review_gate，等待人工/UI 操作。用 --keep-server 或 --url 连接已有 server 以保留该 run。"
+    },
+    {
+      "scenario": "stuck-then-guide",
+      "ok": true,
+      "run_id": "run_9b379a0dfebc",
+      "workflow": "firmware-defect-triage",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "stuck 被循环护栏阻塞（loop_limit_exceeded / no_progress）",
+          "ok": true,
+          "detail": "kind=loop_limit_exceeded node=synthesize message=节点 synthesize 访问次数达到上限：已访问 3 次 / 上限 3；/retry 可放宽后继续"
+        },
+        {
+          "name": "阻塞发生在 synthesize 的访问上限（loop_limit）或等价的 no_progress",
+          "ok": true,
+          "detail": "node_id=synthesize"
+        },
+        {
+          "name": "阻塞前已 rejected 至少 2 条错误 root_cause（重复无新证据的假设）",
+          "ok": true,
+          "detail": "bad_rejected=3"
+        },
+        {
+          "name": "阻塞时尚无 verified 的 root_cause",
+          "ok": true,
+          "detail": "no good root yet"
+        },
+        {
+          "name": "阻塞时 synth visits 已达到 3",
+          "ok": true,
+          "detail": "synthesize_visits=3"
+        },
+        {
+          "name": "阻塞时 run.result 为空且无最终报告工件",
+          "ok": true,
+          "detail": "not finalized"
+        },
+        {
+          "name": "guidance 已记录在 run.guidance 中",
+          "ok": true,
+          "detail": "guidance=1"
+        },
+        {
+          "name": "guidance 进入后续 synthesize 尝试的 ContextPacket 上下文",
+          "ok": true,
+          "detail": "gid=gd_a006b8e6; synthesize_attempts=4; adopted=1"
+        },
+        {
+          "name": "修订的 synthesize 尝试 data.guidance_applied=true",
+          "ok": true,
+          "detail": "True"
+        },
+        {
+          "name": "恢复后 synthesize visits >= 4（第 4 次访问采纳引导）",
+          "ok": true,
+          "detail": "synthesize_visits=4"
+        },
+        {
+          "name": "恢复后到达 gate 时错误根因已 rejected、正确根因已 verified",
+          "ok": true,
+          "detail": "root verdicts at gate"
+        },
+        {
+          "name": "运行停在 human_gate（status=blocked 且有 open gate blocker）",
+          "ok": true,
+          "detail": "status=blocked; blockers=human_gate[review_gate]: 请审阅证据账本与根因后做出决定（查看左侧/右侧的 claims 与 artifacts 更完整）：\n- 批准（approve）：认可已验证的证据链与根因，进入 report 生成最终报告（报告只引用 verified 事实）；\n- 退回（reject）：回到 synthesize 修订，请在意见中写明还缺哪条证据或哪条结论需要收窄。\n\n当前候选根因（仅当证据账本中已标记 verified 才可作为事实）：\n根因是 USART1 IDLE 收尾路径的优先级反转忙等：USART1_IRQHandler（NVIC 优先级 5）在 uart_rx_commit_tail() 中等待 g_rx_window_epoch 变化（上限 UART_TC_SETTLE_TIMEOUT_US=2000 µs），而该 epoch 只由优先级 6 的 DMA1_Stream0_IRQHandler 在 uart_rx_close_window() 中递增；USART1 ISR 抢占 DMA ISR 后 TC 处理无法运行，忙等必然超时。normal 模式 DMA 在 TC 后停止，16 字节 FIFO 约 80 µs 即满，约 1.9–2 ms 的停流窗口造成 ORE 并连续丢失 6–7 帧（日志 3 次 idle_commit→idle_wait_tc_timeout→ore_detected→frame_drop，ore=3 与 idle_wait_tc_timeouts=3 一致）。\n\n提示：被 verifier 拒绝的假设（如“FIFO 深度不足”）只能出现在报告的“已排除”区，不能当事实引用。\n场景：stuck；验证轮次：4。\n"
+        },
+        {
+          "name": "gate 提供 approve 与 reject 两个选项",
+          "ok": true,
+          "detail": "options=['approve', 'reject']"
+        },
+        {
+          "name": "review_gate 节点状态 waiting",
+          "ok": true,
+          "detail": "waiting"
+        },
+        {
+          "name": "gate prompt 提示批准/退回并展示候选根因",
+          "ok": true,
+          "detail": "prompt_chars=719"
+        },
+        {
+          "name": "gate 前已发生真实环回：synthesize visits >= 2",
+          "ok": true,
+          "detail": "synthesize_visits=4"
+        },
+        {
+          "name": "gate 前 verify_claims visits >= 2",
+          "ok": true,
+          "detail": "verify_visits=4"
+        },
+        {
+          "name": "gate 时账本 verified >= 2 且 rejected >= 1",
+          "ok": true,
+          "detail": "verified=9 rejected=4"
+        },
+        {
+          "name": "gate 时正确根因已 verified",
+          "ok": true,
+          "detail": "root_cause verified?"
+        },
+        {
+          "name": "gate 时错误 FIFO 根因已 rejected（不残留为 supported/verified）",
+          "ok": true,
+          "detail": "wrong root rejected"
+        },
+        {
+          "name": "gate 时没有遗留 supported claim 待处理",
+          "ok": true,
+          "detail": "supported=0"
+        },
+        {
+          "name": "gate 时报告尚未生成（无最终报告工件 / run.result 为空）",
+          "ok": true,
+          "detail": "final report must not exist before approval"
+        },
+        {
+          "name": "运行状态 completed",
+          "ok": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "至少一次真实环回：synthesize visits >= 2",
+          "ok": true,
+          "detail": "synthesize_visits=4"
+        },
+        {
+          "name": "至少一次真实环回：verify_claims visits >= 2",
+          "ok": true,
+          "detail": "verify_visits=4"
+        },
+        {
+          "name": "账本 rejected >= 1",
+          "ok": true,
+          "detail": "rejected=4"
+        },
+        {
+          "name": "账本 verified >= 2",
+          "ok": true,
+          "detail": "verified=9"
+        },
+        {
+          "name": "run.result 已写入",
+          "ok": true,
+          "detail": "dict"
+        },
+        {
+          "name": "result.verified_claims 全部 status=verified 且非空",
+          "ok": true,
+          "detail": "n=9"
+        },
+        {
+          "name": "result.verified_claims 与快照账本一致",
+          "ok": true,
+          "detail": "result=9 snapshot=9"
+        },
+        {
+          "name": "verified 与 unverified / rejected 无交集（只有 verified 进入事实区）",
+          "ok": true,
+          "detail": "overlap=[]"
+        },
+        {
+          "name": "所有 verified claim 的每条证据均为 grounded",
+          "ok": true,
+          "detail": "bad=[]"
+        },
+        {
+          "name": "正确根因（优先级反转 + g_rx_window_epoch）已 verified",
+          "ok": true,
+          "detail": "count=1"
+        },
+        {
+          "name": "错误 FIFO 根因被 rejected 且未进入 verified_claims",
+          "ok": true,
+          "detail": "rejected=3 verified=0"
+        },
+        {
+          "name": "FIFO 深度 hypothesis 已被 rejected",
+          "ok": true,
+          "detail": "fifo_depth in rejected_claims"
+        },
+        {
+          "name": "contributing_ore 已 verified（放大因素）",
+          "ok": true,
+          "detail": "contributing_ore in verified_claims"
+        },
+        {
+          "name": "线索 claim `isr_priority` 已 verified",
+          "ok": true,
+          "detail": "key=isr_priority"
+        },
+        {
+          "name": "线索 claim `idle_busy_wait` 已 verified",
+          "ok": true,
+          "detail": "key=idle_busy_wait"
+        },
+        {
+          "name": "线索 claim `dma_epoch` 已 verified",
+          "ok": true,
+          "detail": "key=dma_epoch"
+        },
+        {
+          "name": "线索 claim `baud_integrity` 已 verified",
+          "ok": true,
+          "detail": "key=baud_integrity"
+        },
+        {
+          "name": "线索 claim `drop_correlation` 已 verified",
+          "ok": true,
+          "detail": "key=drop_correlation"
+        },
+        {
+          "name": "线索 claim `fifo_refuted` 已 verified",
+          "ok": true,
+          "detail": "key=fifo_refuted"
+        },
+        {
+          "name": "线索 claim `ore_clear_latency` 已 verified",
+          "ok": true,
+          "detail": "key=ore_clear_latency"
+        },
+        {
+          "name": "result.data.report_markdown 存在且为完整报告（>=2000 字符）",
+          "ok": true,
+          "detail": "chars=15087"
+        },
+        {
+          "name": "报告长度在演示预期范围内（2000–16000 字符）",
+          "ok": true,
+          "detail": "chars=15087"
+        },
+        {
+          "name": "run.result.data.report_markdown 未被截断且以报告标题开头",
+          "ok": true,
+          "detail": "chars=15087"
+        },
+        {
+          "name": "报告 verified_claim_ids 与 facts.verified 一致",
+          "ok": true,
+          "detail": "report=9 ledger=9"
+        },
+        {
+          "name": "报告 rejected_claim_ids 与 facts.rejected 一致",
+          "ok": true,
+          "detail": "report=4 ledger=4"
+        },
+        {
+          "name": "报告含 结论/证据链/已排除/修复建议/残余风险/审批记录 六节",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "报告事实区不含“根因是 RX FIFO 深度不足”",
+          "ok": true,
+          "detail": "wrong root must only be in excluded section"
+        },
+        {
+          "name": "被拒 FIFO 根因仅出现在“已排除的假设”区",
+          "ok": true,
+          "detail": "wrong root present in section 3"
+        },
+        {
+          "name": "报告含逐字 quote 与 locator（源码 + 日志）",
+          "ok": true,
+          "detail": "quotes + locators"
+        },
+        {
+          "name": "报告含根因 claim id 与修复验证判据",
+          "ok": true,
+          "detail": "fix criteria"
+        },
+        {
+          "name": "kind=report 工件存在",
+          "ok": true,
+          "detail": "id=art_1da3e78b252d"
+        },
+        {
+          "name": "报告工件正文与 run.result.data.report_markdown 完全一致",
+          "ok": true,
+          "detail": "artifact=15087 chars vs data=15087 chars"
+        },
+        {
+          "name": "usage.tokens > 0",
+          "ok": true,
+          "detail": "tokens=104322 (in=81082 out=23240)"
+        },
+        {
+          "name": "usage.agent_calls >= 8",
+          "ok": true,
+          "detail": "agent_calls=12"
+        },
+        {
+          "name": "usage.wall_ms 已记录",
+          "ok": true,
+          "detail": "wall_ms=513"
+        },
+        {
+          "name": "usage.steps >= 10",
+          "ok": true,
+          "detail": "steps=15"
+        },
+        {
+          "name": "事件流含 claim.rejected >= 1",
+          "ok": true,
+          "detail": "count=4"
+        },
+        {
+          "name": "事件流含 claim.verified >= 2",
+          "ok": true,
+          "detail": "count=9"
+        },
+        {
+          "name": "事件流含 run.completed >= 1",
+          "ok": true,
+          "detail": "count=1"
+        },
+        {
+          "name": "事件流含 synthesize 的多次 node.started（>=2）",
+          "ok": true,
+          "detail": "loop visible in events"
+        },
+        {
+          "name": "人工审批记录含 approve 与意见",
+          "ok": true,
+          "detail": "decisions=1"
+        },
+        {
+          "name": "事件流含 decision.recorded",
+          "ok": true,
+          "detail": "count=1"
+        },
+        {
+          "name": "事件流含 run.retry_requested",
+          "ok": true,
+          "detail": "count=1"
+        },
+        {
+          "name": "事件流含 guidance.added",
+          "ok": true,
+          "detail": "count=1"
+        },
+        {
+          "name": "事件流含 blocker.opened 与 blocker.resolved",
+          "ok": true,
+          "detail": "opened=2 resolved=2"
+        },
+        {
+          "name": "最终状态 completed",
+          "ok": true,
+          "detail": "status=completed"
+        }
+      ],
+      "metrics": {
+        "status": "completed",
+        "synthesize_visits": 4,
+        "verify_visits": 4,
+        "review_visits": 0,
+        "revise_visits": 0,
+        "verified": 9,
+        "rejected": 4,
+        "supported_unverified": 0,
+        "hypothesis": 0,
+        "tokens": 104322,
+        "input_tokens": 81082,
+        "output_tokens": 23240,
+        "agent_calls": 12,
+        "tool_calls": 45,
+        "steps": 15,
+        "wall_ms": 513,
+        "events": 171
+      },
+      "report": {
+        "artifact_id": "art_1da3e78b252d",
+        "chars": 15087
+      },
+      "verified_keys": [
+        "baud_integrity",
+        "contributing_ore",
+        "dma_epoch",
+        "drop_correlation",
+        "fifo_refuted",
+        "idle_busy_wait",
+        "isr_priority",
+        "ore_clear_latency",
+        "root_cause"
+      ],
+      "blocker": {
+        "kind": "loop_limit_exceeded",
+        "node_id": "synthesize",
+        "message": "节点 synthesize 访问次数达到上限：已访问 3 次 / 上限 3；/retry 可放宽后继续",
+        "id": "blk_793f3cb318",
+        "metrics_at_block": {
+          "status": "blocked",
+          "synthesize_visits": 3,
+          "verify_visits": 3,
+          "review_visits": 0,
+          "revise_visits": 0,
+          "verified": 7,
+          "rejected": 4,
+          "supported_unverified": 0,
+          "hypothesis": 0,
+          "tokens": 69987,
+          "input_tokens": 57595,
+          "output_tokens": 12392,
+          "agent_calls": 9,
+          "tool_calls": 34,
+          "steps": 11,
+          "wall_ms": 269,
+          "events": null
+        }
+      },
+      "guidance": {
+        "id": "gd_a006b8e6",
+        "message": "优先检查 DMA 完成中断与 UART ISR 的优先级，并核对 ORE 清除时序。",
+        "adopted_in_synthesize_attempts": 1
+      },
+      "gate": {
+        "approved": true,
+        "comment": "证据链与日志时间线一致，批准生成报告。"
+      },
+      "notes": "stuck 场景先由 loop_limit_exceeded/no_progress 阻塞；/retry + guidance 后第 4 次 synthesize 采纳引导修订，恢复并通过 gate。"
+    },
+    {
+      "scenario": "steer",
+      "ok": true,
+      "run_id": "run_2dc6b7a25ae4",
+      "workflow": "firmware-defect-triage",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "steer 时 run=running 且 synthesize 在途（visit 1）",
+          "ok": true,
+          "detail": "run=running synth=running visits=1"
+        },
+        {
+          "name": "运行中 POST /steer 被接受（非终态）",
+          "ok": true,
+          "detail": "steer accepted"
+        },
+        {
+          "name": "pause 生效：在途 attempt 收尾后 run=paused",
+          "ok": true,
+          "detail": "status=paused"
+        },
+        {
+          "name": "POST /resume 被接受",
+          "ok": true,
+          "detail": "resume accepted"
+        },
+        {
+          "name": "steer 的 guidance 已记录",
+          "ok": true,
+          "detail": "guidance=1"
+        },
+        {
+          "name": "steer 的 guidance 进入后续 synthesize 上下文（下一次访问生效）",
+          "ok": true,
+          "detail": "gid=gd_91231b76; attempts=2; adopted=1"
+        },
+        {
+          "name": "采纳引导的 synthesize 尝试 data.guidance_applied=true",
+          "ok": true,
+          "detail": "True"
+        },
+        {
+          "name": "steer 后 synthesize visits >= 2",
+          "ok": true,
+          "detail": "synthesize_visits=2"
+        },
+        {
+          "name": "gate 时正确根因已 verified、错误根因已 rejected",
+          "ok": true,
+          "detail": "root verdicts"
+        },
+        {
+          "name": "运行停在 human_gate（status=blocked 且有 open gate blocker）",
+          "ok": true,
+          "detail": "status=blocked; blockers=human_gate[review_gate]: 请审阅证据账本与根因后做出决定（查看左侧/右侧的 claims 与 artifacts 更完整）：\n- 批准（approve）：认可已验证的证据链与根因，进入 report 生成最终报告（报告只引用 verified 事实）；\n- 退回（reject）：回到 synthesize 修订，请在意见中写明还缺哪条证据或哪条结论需要收窄。\n\n当前候选根因（仅当证据账本中已标记 verified 才可作为事实）：\n根因是 USART1 IDLE 收尾路径的优先级反转忙等：USART1_IRQHandler（NVIC 优先级 5）在 uart_rx_commit_tail() 中等待 g_rx_window_epoch 变化（上限 UART_TC_SETTLE_TIMEOUT_US=2000 µs），而该 epoch 只由优先级 6 的 DMA1_Stream0_IRQHandler 在 uart_rx_close_window() 中递增；USART1 ISR 抢占 DMA ISR 后 TC 处理无法运行，忙等必然超时。normal 模式 DMA 在 TC 后停止，16 字节 FIFO 约 80 µs 即满，约 1.9–2 ms 的停流窗口造成 ORE 并连续丢失 6–7 帧（日志 3 次 idle_commit→idle_wait_tc_timeout→ore_detected→frame_drop，ore=3 与 idle_wait_tc_timeouts=3 一致）。\n\n提示：被 verifier 拒绝的假设（如“FIFO 深度不足”）只能出现在报告的“已排除”区，不能当事实引用。\n场景：steer；验证轮次：2。\n"
+        },
+        {
+          "name": "gate 提供 approve 与 reject 两个选项",
+          "ok": true,
+          "detail": "options=['approve', 'reject']"
+        },
+        {
+          "name": "review_gate 节点状态 waiting",
+          "ok": true,
+          "detail": "waiting"
+        },
+        {
+          "name": "gate prompt 提示批准/退回并展示候选根因",
+          "ok": true,
+          "detail": "prompt_chars=719"
+        },
+        {
+          "name": "gate 前已发生真实环回：synthesize visits >= 2",
+          "ok": true,
+          "detail": "synthesize_visits=2"
+        },
+        {
+          "name": "gate 前 verify_claims visits >= 2",
+          "ok": true,
+          "detail": "verify_visits=2"
+        },
+        {
+          "name": "gate 时账本 verified >= 2 且 rejected >= 1",
+          "ok": true,
+          "detail": "verified=9 rejected=2"
+        },
+        {
+          "name": "gate 时正确根因已 verified",
+          "ok": true,
+          "detail": "root_cause verified?"
+        },
+        {
+          "name": "gate 时错误 FIFO 根因已 rejected（不残留为 supported/verified）",
+          "ok": true,
+          "detail": "wrong root rejected"
+        },
+        {
+          "name": "gate 时没有遗留 supported claim 待处理",
+          "ok": true,
+          "detail": "supported=0"
+        },
+        {
+          "name": "gate 时报告尚未生成（无最终报告工件 / run.result 为空）",
+          "ok": true,
+          "detail": "final report must not exist before approval"
+        },
+        {
+          "name": "运行状态 completed",
+          "ok": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "至少一次真实环回：synthesize visits >= 2",
+          "ok": true,
+          "detail": "synthesize_visits=2"
+        },
+        {
+          "name": "至少一次真实环回：verify_claims visits >= 2",
+          "ok": true,
+          "detail": "verify_visits=2"
+        },
+        {
+          "name": "账本 rejected >= 1",
+          "ok": true,
+          "detail": "rejected=2"
+        },
+        {
+          "name": "账本 verified >= 2",
+          "ok": true,
+          "detail": "verified=9"
+        },
+        {
+          "name": "run.result 已写入",
+          "ok": true,
+          "detail": "dict"
+        },
+        {
+          "name": "result.verified_claims 全部 status=verified 且非空",
+          "ok": true,
+          "detail": "n=9"
+        },
+        {
+          "name": "result.verified_claims 与快照账本一致",
+          "ok": true,
+          "detail": "result=9 snapshot=9"
+        },
+        {
+          "name": "verified 与 unverified / rejected 无交集（只有 verified 进入事实区）",
+          "ok": true,
+          "detail": "overlap=[]"
+        },
+        {
+          "name": "所有 verified claim 的每条证据均为 grounded",
+          "ok": true,
+          "detail": "bad=[]"
+        },
+        {
+          "name": "正确根因（优先级反转 + g_rx_window_epoch）已 verified",
+          "ok": true,
+          "detail": "count=1"
+        },
+        {
+          "name": "错误 FIFO 根因被 rejected 且未进入 verified_claims",
+          "ok": true,
+          "detail": "rejected=1 verified=0"
+        },
+        {
+          "name": "FIFO 深度 hypothesis 已被 rejected",
+          "ok": true,
+          "detail": "fifo_depth in rejected_claims"
+        },
+        {
+          "name": "contributing_ore 已 verified（放大因素）",
+          "ok": true,
+          "detail": "contributing_ore in verified_claims"
+        },
+        {
+          "name": "线索 claim `isr_priority` 已 verified",
+          "ok": true,
+          "detail": "key=isr_priority"
+        },
+        {
+          "name": "线索 claim `idle_busy_wait` 已 verified",
+          "ok": true,
+          "detail": "key=idle_busy_wait"
+        },
+        {
+          "name": "线索 claim `dma_epoch` 已 verified",
+          "ok": true,
+          "detail": "key=dma_epoch"
+        },
+        {
+          "name": "线索 claim `baud_integrity` 已 verified",
+          "ok": true,
+          "detail": "key=baud_integrity"
+        },
+        {
+          "name": "线索 claim `drop_correlation` 已 verified",
+          "ok": true,
+          "detail": "key=drop_correlation"
+        },
+        {
+          "name": "线索 claim `fifo_refuted` 已 verified",
+          "ok": true,
+          "detail": "key=fifo_refuted"
+        },
+        {
+          "name": "线索 claim `ore_clear_latency` 已 verified",
+          "ok": true,
+          "detail": "key=ore_clear_latency"
+        },
+        {
+          "name": "result.data.report_markdown 存在且为完整报告（>=2000 字符）",
+          "ok": true,
+          "detail": "chars=15174"
+        },
+        {
+          "name": "报告长度在演示预期范围内（2000–16000 字符）",
+          "ok": true,
+          "detail": "chars=15174"
+        },
+        {
+          "name": "run.result.data.report_markdown 未被截断且以报告标题开头",
+          "ok": true,
+          "detail": "chars=15174"
+        },
+        {
+          "name": "报告 verified_claim_ids 与 facts.verified 一致",
+          "ok": true,
+          "detail": "report=9 ledger=9"
+        },
+        {
+          "name": "报告 rejected_claim_ids 与 facts.rejected 一致",
+          "ok": true,
+          "detail": "report=2 ledger=2"
+        },
+        {
+          "name": "报告含 结论/证据链/已排除/修复建议/残余风险/审批记录 六节",
+          "ok": true,
+          "detail": "missing=[]"
+        },
+        {
+          "name": "报告事实区不含“根因是 RX FIFO 深度不足”",
+          "ok": true,
+          "detail": "wrong root must only be in excluded section"
+        },
+        {
+          "name": "被拒 FIFO 根因仅出现在“已排除的假设”区",
+          "ok": true,
+          "detail": "wrong root present in section 3"
+        },
+        {
+          "name": "报告含逐字 quote 与 locator（源码 + 日志）",
+          "ok": true,
+          "detail": "quotes + locators"
+        },
+        {
+          "name": "报告含根因 claim id 与修复验证判据",
+          "ok": true,
+          "detail": "fix criteria"
+        },
+        {
+          "name": "kind=report 工件存在",
+          "ok": true,
+          "detail": "id=art_05754572fdb8"
+        },
+        {
+          "name": "报告工件正文与 run.result.data.report_markdown 完全一致",
+          "ok": true,
+          "detail": "artifact=15174 chars vs data=15174 chars"
+        },
+        {
+          "name": "usage.tokens > 0",
+          "ok": true,
+          "detail": "tokens=69824 (in=48875 out=20949)"
+        },
+        {
+          "name": "usage.agent_calls >= 8",
+          "ok": true,
+          "detail": "agent_calls=8"
+        },
+        {
+          "name": "usage.wall_ms 已记录",
+          "ok": true,
+          "detail": "wall_ms=1897"
+        },
+        {
+          "name": "usage.steps >= 10",
+          "ok": true,
+          "detail": "steps=11"
+        },
+        {
+          "name": "事件流含 claim.rejected >= 1",
+          "ok": true,
+          "detail": "count=2"
+        },
+        {
+          "name": "事件流含 claim.verified >= 2",
+          "ok": true,
+          "detail": "count=9"
+        },
+        {
+          "name": "事件流含 run.completed >= 1",
+          "ok": true,
+          "detail": "count=1"
+        },
+        {
+          "name": "事件流含 synthesize 的多次 node.started（>=2）",
+          "ok": true,
+          "detail": "loop visible in events"
+        },
+        {
+          "name": "人工审批记录含 approve 与意见",
+          "ok": true,
+          "detail": "decisions=1"
+        },
+        {
+          "name": "事件流含 decision.recorded",
+          "ok": true,
+          "detail": "count=1"
+        },
+        {
+          "name": "事件流含 run.paused 与 run.resumed",
+          "ok": true,
+          "detail": "paused=1 resumed=1"
+        },
+        {
+          "name": "事件流含 guidance.added（steer）",
+          "ok": true,
+          "detail": "count=1"
+        },
+        {
+          "name": "最终状态 completed",
+          "ok": true,
+          "detail": "status=completed"
+        }
+      ],
+      "metrics": {
+        "status": "completed",
+        "synthesize_visits": 2,
+        "verify_visits": 2,
+        "review_visits": 0,
+        "revise_visits": 0,
+        "verified": 9,
+        "rejected": 2,
+        "supported_unverified": 0,
+        "hypothesis": 0,
+        "tokens": 69824,
+        "input_tokens": 48875,
+        "output_tokens": 20949,
+        "agent_calls": 8,
+        "tool_calls": 29,
+        "steps": 11,
+        "wall_ms": 1897,
+        "events": 130
+      },
+      "report": {
+        "artifact_id": "art_05754572fdb8",
+        "chars": 15174
+      },
+      "verified_keys": [
+        "baud_integrity",
+        "contributing_ore",
+        "dma_epoch",
+        "drop_correlation",
+        "fifo_refuted",
+        "idle_busy_wait",
+        "isr_priority",
+        "ore_clear_latency",
+        "root_cause"
+      ],
+      "steer": {
+        "sent_while": "running",
+        "synthesize_visit_inflight": 1,
+        "guidance_id": "gd_91231b76",
+        "adopted_in_synthesize_attempts": 1,
+        "paused_resumed": true
+      },
+      "gate": {
+        "approved": true,
+        "comment": "证据链与日志时间线一致，批准生成报告。"
+      },
+      "notes": "运行中（synthesize 第 1 次尝试在途）发送 queue-mode steer → pause（在途收尾）→ resume → 下一次 synthesize 上下文采纳引导并修订 → gate → report。"
+    },
+    {
+      "scenario": "minimal",
+      "ok": true,
+      "run_id": "run_b28a1438fcb1",
+      "workflow": "minimal-review",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "minimal-review 停在 human_gate",
+          "ok": true,
+          "detail": "status=blocked"
+        },
+        {
+          "name": "review 经环回访问 >=2 次（needs_rework → revise → approved）",
+          "ok": true,
+          "detail": "review_visits=2"
+        },
+        {
+          "name": "revise 被访问 >=1 次",
+          "ok": true,
+          "detail": "revise_visits=1"
+        },
+        {
+          "name": "review 最后一次 outcome 为 approved",
+          "ok": true,
+          "detail": "approved"
+        },
+        {
+          "name": "state.draft_revised=true 且 revised_draft 进入 gate prompt",
+          "ok": true,
+          "detail": "revised draft in state/prompt"
+        },
+        {
+          "name": "minimal-review 无证据 claim（只有审阅循环）",
+          "ok": true,
+          "detail": "claims=0"
+        },
+        {
+          "name": "gate 选项含 approve/reject",
+          "ok": true,
+          "detail": "options=['approve', 'reject']"
+        },
+        {
+          "name": "minimal-review 最终 completed",
+          "ok": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "state.draft_revised 保留为 true",
+          "ok": true,
+          "detail": "state.draft_revised"
+        },
+        {
+          "name": "事件流含 decision.recorded 与 run.completed",
+          "ok": true,
+          "detail": "decision=1 completed=1"
+        }
+      ],
+      "metrics": {
+        "status": "completed",
+        "synthesize_visits": 0,
+        "verify_visits": 0,
+        "review_visits": 2,
+        "revise_visits": 1,
+        "verified": 0,
+        "rejected": 0,
+        "supported_unverified": 0,
+        "hypothesis": 0,
+        "tokens": 10686,
+        "input_tokens": 9506,
+        "output_tokens": 1180,
+        "agent_calls": 3,
+        "tool_calls": 6,
+        "steps": 4,
+        "wall_ms": 153,
+        "events": 38
+      },
+      "gate": {
+        "approved": true,
+        "comment": "接受修订稿：已区分按配置计算与实测，并删除无证据的根因断言。"
+      },
+      "notes": "最小教程：review(needs_rework) → revise → review(approved) → human_gate → end。"
+    }
+  ],
+  "server": {
+    "url": "http://127.0.0.1:64502",
+    "ui_url": "http://127.0.0.1:64502/",
+    "managed": true,
+    "port": 64502,
+    "data_dir": "C:\\usertemp\\AppData\\Local\\Temp\\agentloom-demo-g4l5eu50",
+    "kept": false
+  },
+  "elapsed_s": 4.19
+}

@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Demo + acceptance (non-UI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Validate workflows
+        run: |
+          python -m agentloom validate workflows/firmware-defect-triage.workflow.yaml
+          python -m agentloom validate workflows/minimal-review.workflow.yaml
+
+      - name: Pure DSL + JSON Schema unit tests
+        run: python -m unittest discover -s tests -p 'test_spec_contract.py' -v
+
+      - name: Embedded firmware demo (5 scenarios)
+        run: python scripts/run_demo.py --scenario all --quiet
+
+      - name: Offline fixture self-check
+        run: python examples/firmware/tools/selfcheck.py
+
+      - name: Independent acceptance (non-UI groups)
+        run: >-
+          python scripts/verify_acceptance.py --quiet
+          --group smoke,spec,engine,loops,fork_gate,controls,evidence,context,events,mcp,provider,cli,adversarial

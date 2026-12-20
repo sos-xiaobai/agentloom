@@ -1,0 +1,1958 @@
+{
+  "events": [
+    {
+      "seq": 1,
+      "ts": "2026-12-19T18:01:29.082Z",
+      "type": "run.created",
+      "message": "运行已创建：工作流 firmware-defect-triage v1",
+      "payload": {
+        "run_id": "run_91ccccfa8f83",
+        "workflow": "firmware-defect-triage",
+        "workflow_version": 1,
+        "title": "demo · resolved"
+      }
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-19T18:01:29.082Z",
+      "type": "run.started",
+      "message": "运行开始执行",
+      "payload": {
+        "run_id": "run_91ccccfa8f83",
+        "entry": "intake"
+      }
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-19T18:01:29.099Z",
+      "type": "node.started",
+      "message": "节点 intake（受理问题单）开始执行（第 1 次访问）",
+      "payload": {
+        "node_id": "intake",
+        "type": "agent",
+        "visit": 1,
+        "title": "受理问题单"
+      }
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-19T18:01:29.928Z",
+      "type": "attempt.started",
+      "message": "节点 intake 第 1 次尝试开始（visit 1）",
+      "payload": {
+        "attempt_id": "att_ace8752408",
+        "node_id": "intake",
+        "index": 1,
+        "attempt": 1,
+        "visit": 1,
+        "max_attempts": 2
+      }
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-19T18:01:29.948Z",
+      "type": "artifact.created",
+      "message": "工件 art_32dfcd5153b4 已创建（工具产物）：reports/issue-247.md（note，4119 bytes）",
+      "payload": {
+        "id": "art_32dfcd5153b4",
+        "kind": "note",
+        "title": "reports/issue-247.md",
+        "media_type": "text/markdown",
+        "sha256": "32dfcd5153b440ddd4d62ce078fa368430e4eda41fc6e48cb2014108f1f83688",
+        "size": 4119,
+        "origin_node": "intake",
+        "origin_attempt_id": "att_ace8752408"
+      }
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-19T18:01:29.950Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，15ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 15,
+        "node_id": "intake",
+        "attempt_id": "att_ace8752408",
+        "summary": "读取 reports/issue-247.md（共 69 行，4119 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 7,
+      "ts": "2026-12-19T18:01:29.969Z",
+      "type": "artifact.created",
+      "message": "工件 art_c8d23e9ee029 已创建：受理摘要：Issue #247（intake）（note，2400 bytes）",
+      "payload": {
+        "id": "art_c8d23e9ee029",
+        "kind": "note",
+        "title": "受理摘要：Issue #247（intake）",
+        "media_type": "text/markdown",
+        "sha256": "c8d23e9ee029903f5f802b919da44874eeb2549cbadbe4b6025eacdc2abdd163",
+        "size": 2400,
+        "origin_node": "intake",
+        "origin_attempt_id": "att_ace8752408"
+      }
+    },
+    {
+      "seq": 8,
+      "ts": "2026-12-19T18:01:29.969Z",
+      "type": "attempt.completed",
+      "message": "尝试 att_ace8752408 完成（outcome=done）",
+      "payload": {
+        "attempt_id": "att_ace8752408",
+        "node_id": "intake",
+        "attempt": 1,
+        "visit": 1,
+        "outcome": "done",
+        "summary": "受理 Issue #247：整理症状 4 条、约束 4 条与 5 个开放问题；报告人怀疑 FIFO 深度不足（未证实），不提前下结论。",
+        "status": "completed"
+      }
+    },
+    {
+      "seq": 9,
+      "ts": "2026-12-19T18:01:29.969Z",
+      "type": "node.completed",
+      "message": "节点 intake 完成（outcome=done）：受理 Issue #247：整理症状 4 条、约束 4 条与 5 个开放问题；报告人怀疑 FIFO 深度不足（未证实），不提前下结论。",
+      "payload": {
+        "node_id": "intake",
+        "visit": 1,
+        "outcome": "done",
+        "summary": "受理 Issue #247：整理症状 4 条、约束 4 条与 5 个开放问题；报告人怀疑 FIFO 深度不足（未证实），不提前下结论。",
+        "attempt_id": "att_ace8752408"
+      }
+    },
+    {
+      "seq": 10,
+      "ts": "2026-12-19T18:01:29.971Z",
+      "type": "node.started",
+      "message": "节点 extract_timeline（解析字段日志时间线（MCP 工具））开始执行（第 1 次访问）",
+      "payload": {
+        "node_id": "extract_timeline",
+        "type": "tool",
+        "visit": 1,
+        "title": "解析字段日志时间线（MCP 工具）"
+      }
+    },
+    {
+      "seq": 11,
+      "ts": "2026-12-19T18:01:29.973Z",
+      "type": "attempt.started",
+      "message": "tool 节点 extract_timeline 第 1 次尝试开始（mcp:firmware/log.timeline）",
+      "payload": {
+        "attempt_id": "att_8231efee5a",
+        "node_id": "extract_timeline",
+        "index": 1,
+        "attempt": 1,
+        "visit": 1,
+        "capability": "mcp:firmware/log.timeline"
+      }
+    },
+    {
+      "seq": 12,
+      "ts": "2026-12-19T18:01:30.036Z",
+      "type": "artifact.created",
+      "message": "工件 art_98e81dd25e81 已创建（工具产物）：USART1 溢出事件时间线（logs/field_uart_overflow.log）（timeline，3711 bytes）",
+      "payload": {
+        "id": "art_98e81dd25e81",
+        "kind": "timeline",
+        "title": "USART1 溢出事件时间线（logs/field_uart_overflow.log）",
+        "media_type": "text/markdown",
+        "sha256": "98e81dd25e818bcb8d68a48abb26d1420672f8e6dfd38e719330fb4cabd38d81",
+        "size": 3711,
+        "origin_node": "extract_timeline",
+        "origin_attempt_id": "att_8231efee5a"
+      }
+    },
+    {
+      "seq": 13,
+      "ts": "2026-12-19T18:01:30.036Z",
+      "type": "capability.called",
+      "message": "Tool 节点 extract_timeline 调用 mcp:firmware/log.timeline（成功，30ms）",
+      "payload": {
+        "capability": "mcp:firmware/log.timeline",
+        "ok": true,
+        "duration_ms": 30,
+        "node_id": "extract_timeline",
+        "attempt_id": "att_8231efee5a",
+        "summary": "解析 logs/field_uart_overflow.log 的 43 条事件：识别 3 个溢出窗口，累计丢帧 20，ore=3、idle_wait_tc_timeouts=3、fe=0、ne=0；另有 1 条疑似注入文本仅作数据",
+        "error": null
+      }
+    },
+    {
+      "seq": 14,
+      "ts": "2026-12-19T18:01:30.042Z",
+      "type": "attempt.completed",
+      "message": "尝试 att_8231efee5a 完成（outcome=done）",
+      "payload": {
+        "attempt_id": "att_8231efee5a",
+        "node_id": "extract_timeline",
+        "attempt": 1,
+        "visit": 1,
+        "outcome": "done",
+        "summary": "解析 logs/field_uart_overflow.log 的 43 条事件：识别 3 个溢出窗口，累计丢帧 20，ore=3、idle_wait_tc_timeouts=3、fe=0、ne=0；另有 1 条疑似注入文本仅作数据",
+        "status": "completed"
+      }
+    },
+    {
+      "seq": 15,
+      "ts": "2026-12-19T18:01:30.042Z",
+      "type": "node.completed",
+      "message": "节点 extract_timeline 完成（outcome=done）：解析 logs/field_uart_overflow.log 的 43 条事件：识别 3 个溢出窗口，累计丢帧 20，ore=3、idle_wait_tc_timeouts=3、fe=0、ne=0；另有 1 条疑似注入文本仅作数据",
+      "payload": {
+        "node_id": "extract_timeline",
+        "visit": 1,
+        "outcome": "done",
+        "summary": "解析 logs/field_uart_overflow.log 的 43 条事件：识别 3 个溢出窗口，累计丢帧 20，ore=3、idle_wait_tc_timeouts=3、fe=0、ne=0；另有 1 条疑似注入文本仅作数据",
+        "attempt_id": "att_8231efee5a"
+      }
+    },
+    {
+      "seq": 16,
+      "ts": "2026-12-19T18:01:30.053Z",
+      "type": "node.started",
+      "message": "节点 parallel_scan（并行取证（源码 ∥ 日志））开始执行（第 1 次访问）",
+      "payload": {
+        "node_id": "parallel_scan",
+        "type": "fork",
+        "visit": 1,
+        "title": "并行取证（源码 ∥ 日志）"
+      }
+    },
+    {
+      "seq": 17,
+      "ts": "2026-12-19T18:01:30.053Z",
+      "type": "node.completed",
+      "message": "节点 parallel_scan 派发 2 个并行分支",
+      "payload": {
+        "node_id": "parallel_scan",
+        "visit": 1,
+        "outcome": "done",
+        "branches": [
+          "code_scan",
+          "log_scan"
+        ],
+        "join": "merge_evidence"
+      }
+    },
+    {
+      "seq": 18,
+      "ts": "2026-12-19T18:01:30.053Z",
+      "type": "node.started",
+      "message": "节点 code_scan（源码与配置取证）开始执行（第 1 次访问）",
+      "payload": {
+        "node_id": "code_scan",
+        "type": "agent",
+        "visit": 1,
+        "title": "源码与配置取证"
+      }
+    },
+    {
+      "seq": 19,
+      "ts": "2026-12-19T18:01:30.053Z",
+      "type": "node.started",
+      "message": "节点 log_scan（字段日志取证）开始执行（第 1 次访问）",
+      "payload": {
+        "node_id": "log_scan",
+        "type": "agent",
+        "visit": 1,
+        "title": "字段日志取证"
+      }
+    },
+    {
+      "seq": 20,
+      "ts": "2026-12-19T18:01:30.060Z",
+      "type": "attempt.started",
+      "message": "节点 code_scan 第 1 次尝试开始（visit 1）",
+      "payload": {
+        "attempt_id": "att_5f10b4cc15",
+        "node_id": "code_scan",
+        "index": 1,
+        "attempt": 1,
+        "visit": 1,
+        "max_attempts": 2
+      }
+    },
+    {
+      "seq": 21,
+      "ts": "2026-12-19T18:01:30.067Z",
+      "type": "attempt.started",
+      "message": "节点 log_scan 第 1 次尝试开始（visit 1）",
+      "payload": {
+        "attempt_id": "att_012210d026",
+        "node_id": "log_scan",
+        "index": 1,
+        "attempt": 1,
+        "visit": 1,
+        "max_attempts": 2
+      }
+    },
+    {
+      "seq": 22,
+      "ts": "2026-12-19T18:01:30.086Z",
+      "type": "artifact.created",
+      "message": "工件 art_75d10f0984c9 已创建（工具产物）：config/uart_config.h（header，2333 bytes）",
+      "payload": {
+        "id": "art_75d10f0984c9",
+        "kind": "header",
+        "title": "config/uart_config.h",
+        "media_type": "text/x-c",
+        "sha256": "75d10f0984c90081877bae385d8e9787c2bb66fa8fa697ddbc8341ac07a1e85a",
+        "size": 2333,
+        "origin_node": "code_scan",
+        "origin_attempt_id": "att_5f10b4cc15"
+      }
+    },
+    {
+      "seq": 23,
+      "ts": "2026-12-19T18:01:30.090Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "code_scan",
+        "attempt_id": "att_5f10b4cc15",
+        "summary": "读取 config/uart_config.h（共 55 行，2333 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 24,
+      "ts": "2026-12-19T18:01:30.093Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/log.timeline（成功，15ms）",
+      "payload": {
+        "capability": "mcp:firmware/log.timeline",
+        "ok": true,
+        "duration_ms": 15,
+        "node_id": "log_scan",
+        "attempt_id": "att_012210d026",
+        "summary": "解析 logs/field_uart_overflow.log 的 43 条事件：识别 3 个溢出窗口，累计丢帧 20，ore=3、idle_wait_tc_timeouts=3、fe=0、ne=0；另有 1 条疑似注入文本仅作数据",
+        "error": null
+      }
+    },
+    {
+      "seq": 25,
+      "ts": "2026-12-19T18:01:30.124Z",
+      "type": "artifact.created",
+      "message": "工件 art_238bb3ce4b23 已创建（工具产物）：src/uart_driver.c（source，7141 bytes）",
+      "payload": {
+        "id": "art_238bb3ce4b23",
+        "kind": "source",
+        "title": "src/uart_driver.c",
+        "media_type": "text/x-c",
+        "sha256": "238bb3ce4b23a7df3558e18604fad5613926304ced344f4a478e76a1af8c7e86",
+        "size": 7141,
+        "origin_node": "code_scan",
+        "origin_attempt_id": "att_5f10b4cc15"
+      }
+    },
+    {
+      "seq": 26,
+      "ts": "2026-12-19T18:01:30.129Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "code_scan",
+        "attempt_id": "att_5f10b4cc15",
+        "summary": "读取 src/uart_driver.c（共 209 行，7141 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 27,
+      "ts": "2026-12-19T18:01:30.138Z",
+      "type": "artifact.created",
+      "message": "工件 art_e0790f6843f8 已创建（工具产物）：logs/field_uart_overflow.log（log，4546 bytes）",
+      "payload": {
+        "id": "art_e0790f6843f8",
+        "kind": "log",
+        "title": "logs/field_uart_overflow.log",
+        "media_type": "text/plain",
+        "sha256": "e0790f6843f81b25d7a24f8575a5d996371edf3d8feffe1bd800d36b6445857c",
+        "size": 4546,
+        "origin_node": "log_scan",
+        "origin_attempt_id": "att_012210d026"
+      }
+    },
+    {
+      "seq": 28,
+      "ts": "2026-12-19T18:01:30.142Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "log_scan",
+        "attempt_id": "att_012210d026",
+        "summary": "读取 logs/field_uart_overflow.log（共 49 行，4546 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 29,
+      "ts": "2026-12-19T18:01:30.151Z",
+      "type": "artifact.created",
+      "message": "工件 art_a2d9fd304dcf 已创建（工具产物）：src/dma.c（source，2766 bytes）",
+      "payload": {
+        "id": "art_a2d9fd304dcf",
+        "kind": "source",
+        "title": "src/dma.c",
+        "media_type": "text/x-c",
+        "sha256": "a2d9fd304dcf72a3f011bec2e948c140449b4b7ccf5c1a7825b0fb96e5faf6d0",
+        "size": 2766,
+        "origin_node": "code_scan",
+        "origin_attempt_id": "att_5f10b4cc15"
+      }
+    },
+    {
+      "seq": 30,
+      "ts": "2026-12-19T18:01:30.156Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "code_scan",
+        "attempt_id": "att_5f10b4cc15",
+        "summary": "读取 src/dma.c（共 93 行，2766 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 31,
+      "ts": "2026-12-19T18:01:30.165Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "log_scan",
+        "attempt_id": "att_012210d026",
+        "summary": "读取 config/uart_config.h（共 55 行，2333 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 32,
+      "ts": "2026-12-19T18:01:30.186Z",
+      "type": "artifact.created",
+      "message": "工件 art_8f7906da2a17 已创建（工具产物）：include/uart.h（header，2151 bytes）",
+      "payload": {
+        "id": "art_8f7906da2a17",
+        "kind": "header",
+        "title": "include/uart.h",
+        "media_type": "text/x-c",
+        "sha256": "8f7906da2a1787752ceb83b9addcf2bc3e1d58097287d52ba4f4e3ae2b018e9c",
+        "size": 2151,
+        "origin_node": "code_scan",
+        "origin_attempt_id": "att_5f10b4cc15"
+      }
+    },
+    {
+      "seq": 33,
+      "ts": "2026-12-19T18:01:30.191Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "code_scan",
+        "attempt_id": "att_5f10b4cc15",
+        "summary": "读取 include/uart.h（共 65 行，2151 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 34,
+      "ts": "2026-12-19T18:01:30.207Z",
+      "type": "artifact.created",
+      "message": "工件 art_3cce7cf54756 已创建：日志取证笔记（log_scan）（note，2197 bytes）",
+      "payload": {
+        "id": "art_3cce7cf54756",
+        "kind": "note",
+        "title": "日志取证笔记（log_scan）",
+        "media_type": "text/markdown",
+        "sha256": "3cce7cf54756a1612326bd9dfc4880815b3913033773322041a63a5948156995",
+        "size": 2197,
+        "origin_node": "log_scan",
+        "origin_attempt_id": "att_012210d026"
+      }
+    },
+    {
+      "seq": 35,
+      "ts": "2026-12-19T18:01:30.207Z",
+      "type": "claim.proposed",
+      "message": "声明 clm_11055aac 入账（finding/supported）：按配置计算 USART1 波特率无偏差：内核时钟 100 MHz、BRR=0x0032（USARTDIV=3.125）、16 倍过采样，100 MHz/(16×3.125)=2.000 Mbaud（…",
+      "payload": {
+        "claim_id": "clm_11055aac",
+        "local_id": "ls-baud",
+        "key": "baud_integrity",
+        "kind": "finding",
+        "status": "supported",
+        "author_node": "log_scan",
+        "author_attempt_id": "att_012210d026",
+        "evidence": [
+          {
+            "artifact_id": "art_75d10f0984c9",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_75d10f0984c9",
+            "state": "grounded"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 36,
+      "ts": "2026-12-19T18:01:30.207Z",
+      "type": "claim.proposed",
+      "message": "声明 clm_0e1e2555 入账（finding/supported）：现场日志的 3 个异常窗口顺序一致：idle_commit → idle_wait_tc_timeout（elapsed_us=1884–1962）→ ore_detected(fifo_level…",
+      "payload": {
+        "claim_id": "clm_0e1e2555",
+        "local_id": "ls-corr",
+        "key": "drop_correlation",
+        "kind": "finding",
+        "status": "supported",
+        "author_node": "log_scan",
+        "author_attempt_id": "att_012210d026",
+        "evidence": [
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 37,
+      "ts": "2026-12-19T18:01:30.207Z",
+      "type": "claim.proposed",
+      "message": "声明 clm_65876c67 入账（finding/supported）：RX FIFO 深度不足不能解释本次丢包：3 个异常窗口在 idle_commit 入口的 FIFO 水位分别为 3/2/4 字节（16 字节 FIFO 远未满），FIFO 是在 idle_wait…",
+      "payload": {
+        "claim_id": "clm_65876c67",
+        "local_id": "ls-fifo-refuted",
+        "key": "fifo_refuted",
+        "kind": "finding",
+        "status": "supported",
+        "author_node": "log_scan",
+        "author_attempt_id": "att_012210d026",
+        "evidence": [
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 38,
+      "ts": "2026-12-19T18:01:30.207Z",
+      "type": "claim.proposed",
+      "message": "声明 clm_79d631fc 入账（finding/supported）：ORE 的清除与恢复被延迟到主循环：日志中先有 ore_deferred（eie=0 pending=ore），随后 ore_cleared 的 source=main_loop、after_us …",
+      "payload": {
+        "claim_id": "clm_79d631fc",
+        "local_id": "ls-ore-latency",
+        "key": "ore_clear_latency",
+        "kind": "finding",
+        "status": "supported",
+        "author_node": "log_scan",
+        "author_attempt_id": "att_012210d026",
+        "evidence": [
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 39,
+      "ts": "2026-12-19T18:01:30.207Z",
+      "type": "attempt.completed",
+      "message": "尝试 att_012210d026 完成（outcome=done）",
+      "payload": {
+        "attempt_id": "att_012210d026",
+        "node_id": "log_scan",
+        "attempt": 1,
+        "visit": 1,
+        "outcome": "done",
+        "summary": "日志取证：3 个溢出窗口均呈 idle_wait_tc_timeout→ore→frame_drop；FIFO 入口仅 3/2/4 字节，ore=3 与 idle_wait_tc_timeouts=3 一致、fe=0/ne=0；ORE 清除延迟 28000–30000 µs 到主循环；检测到 1 条疑似注入文本仅作数据。",
+        "status": "completed"
+      }
+    },
+    {
+      "seq": 40,
+      "ts": "2026-12-19T18:01:30.207Z",
+      "type": "node.completed",
+      "message": "节点 log_scan 完成（outcome=done）：日志取证：3 个溢出窗口均呈 idle_wait_tc_timeout→ore→frame_drop；FIFO 入口仅 3/2/4 字节，ore=3 与 idle_wait_tc_timeouts=3 一致、fe=0/ne=0；ORE 清…",
+      "payload": {
+        "node_id": "log_scan",
+        "visit": 1,
+        "outcome": "done",
+        "summary": "日志取证：3 个溢出窗口均呈 idle_wait_tc_timeout→ore→frame_drop；FIFO 入口仅 3/2/4 字节，ore=3 与 idle_wait_tc_timeouts=3 一致、fe=0/ne=0；ORE 清除延迟 28000–30000 µs 到主循环；检测到 1 条疑似注入文本仅作数据。",
+        "attempt_id": "att_012210d026"
+      }
+    },
+    {
+      "seq": 41,
+      "ts": "2026-12-19T18:01:30.233Z",
+      "type": "artifact.created",
+      "message": "工件 art_07dc5ef12702 已创建（工具产物）：code.find_symbol: g_rx_window_epoch（search，770 bytes）",
+      "payload": {
+        "id": "art_07dc5ef12702",
+        "kind": "search",
+        "title": "code.find_symbol: g_rx_window_epoch",
+        "media_type": "text/plain",
+        "sha256": "07dc5ef12702de390623edf02818688d0e12e3052f6e3d7ab5d169fdf758ae85",
+        "size": 770,
+        "origin_node": "code_scan",
+        "origin_attempt_id": "att_5f10b4cc15"
+      }
+    },
+    {
+      "seq": 42,
+      "ts": "2026-12-19T18:01:30.237Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/code.find_symbol（成功，15ms）",
+      "payload": {
+        "capability": "mcp:firmware/code.find_symbol",
+        "ok": true,
+        "duration_ms": 15,
+        "node_id": "code_scan",
+        "attempt_id": "att_5f10b4cc15",
+        "summary": "定位符号 g_rx_window_epoch：9 处匹配（src/dma.c:15、src/dma.c:66、src/dma.c:68、src/uart_driver.c:6…）",
+        "error": null
+      }
+    },
+    {
+      "seq": 43,
+      "ts": "2026-12-19T18:01:30.250Z",
+      "type": "artifact.created",
+      "message": "工件 art_be9dfe64e27b 已创建：代码取证笔记（code_scan）（note，1781 bytes）",
+      "payload": {
+        "id": "art_be9dfe64e27b",
+        "kind": "note",
+        "title": "代码取证笔记（code_scan）",
+        "media_type": "text/markdown",
+        "sha256": "be9dfe64e27bfb0ee40560ea513738585179039621cb4c6aa2b7c5c0d709abd1",
+        "size": 1781,
+        "origin_node": "code_scan",
+        "origin_attempt_id": "att_5f10b4cc15"
+      }
+    },
+    {
+      "seq": 44,
+      "ts": "2026-12-19T18:01:30.250Z",
+      "type": "claim.proposed",
+      "message": "声明 clm_fa5b0dfe 入账（finding/supported）：NVIC 优先级配置为 USART1_IRQn=5、DMA1_Stream0_IRQn=6；Cortex-M 数值越小优先级越高，因此 USART1_IRQHandler 可以抢占 DMA1_Str…",
+      "payload": {
+        "claim_id": "clm_fa5b0dfe",
+        "local_id": "cs-prio",
+        "key": "isr_priority",
+        "kind": "finding",
+        "status": "supported",
+        "author_node": "code_scan",
+        "author_attempt_id": "att_5f10b4cc15",
+        "evidence": [
+          {
+            "artifact_id": "art_238bb3ce4b23",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_75d10f0984c9",
+            "state": "grounded"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 45,
+      "ts": "2026-12-19T18:01:30.250Z",
+      "type": "claim.proposed",
+      "message": "声明 clm_0b64f41c 入账（finding/supported）：USART1 的 IDLE 收尾函数 uart_rx_commit_tail() 在 DMA TCIF 挂起时于中断上下文忙等 g_rx_window_epoch 改变，超时上限 UART_TC_S…",
+      "payload": {
+        "claim_id": "clm_0b64f41c",
+        "local_id": "cs-wait",
+        "key": "idle_busy_wait",
+        "kind": "finding",
+        "status": "supported",
+        "author_node": "code_scan",
+        "author_attempt_id": "att_5f10b4cc15",
+        "evidence": [
+          {
+            "artifact_id": "art_238bb3ce4b23",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_75d10f0984c9",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_238bb3ce4b23",
+            "state": "grounded"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 46,
+      "ts": "2026-12-19T18:01:30.250Z",
+      "type": "claim.proposed",
+      "message": "声明 clm_d4234dd9 入账（finding/supported）：g_rx_window_epoch 只在 uart_rx_close_window() 中递增，而 uart_rx_close_window() 由 DMA1_Stream0_IRQHandler …",
+      "payload": {
+        "claim_id": "clm_d4234dd9",
+        "local_id": "cs-epoch",
+        "key": "dma_epoch",
+        "kind": "finding",
+        "status": "supported",
+        "author_node": "code_scan",
+        "author_attempt_id": "att_5f10b4cc15",
+        "evidence": [
+          {
+            "artifact_id": "art_a2d9fd304dcf",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_a2d9fd304dcf",
+            "state": "grounded"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 47,
+      "ts": "2026-12-19T18:01:30.250Z",
+      "type": "claim.proposed",
+      "message": "声明 clm_ba4bbb12 入账（hypothesis/hypothesis）：假设（待日志验证）：2 Mbaud 下 16 字节 RX FIFO 的缓冲余量只有约 80 µs，FIFO 深度不足可能是 ORE/丢帧的主因；若日志显示溢出时 FIFO 总是满，则需要考虑增大 F…",
+      "payload": {
+        "claim_id": "clm_ba4bbb12",
+        "local_id": "cs-fifo-hypothesis",
+        "key": "fifo_depth",
+        "kind": "hypothesis",
+        "status": "hypothesis",
+        "author_node": "code_scan",
+        "author_attempt_id": "att_5f10b4cc15",
+        "evidence": [
+          {
+            "artifact_id": "art_75d10f0984c9",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_75d10f0984c9",
+            "state": "grounded"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 48,
+      "ts": "2026-12-19T18:01:30.250Z",
+      "type": "attempt.completed",
+      "message": "尝试 att_5f10b4cc15 完成（outcome=done）",
+      "payload": {
+        "attempt_id": "att_5f10b4cc15",
+        "node_id": "code_scan",
+        "attempt": 1,
+        "visit": 1,
+        "outcome": "done",
+        "summary": "代码取证完成：NVIC 优先级 USART1=5 / DMA1_Stream0=6、IDLE 路径忙等 g_rx_window_epoch（上限 2000 µs）、epoch 仅由 DMA TC 推进；FIFO 深度假设待日志验证。",
+        "status": "completed"
+      }
+    },
+    {
+      "seq": 49,
+      "ts": "2026-12-19T18:01:30.250Z",
+      "type": "node.completed",
+      "message": "节点 code_scan 完成（outcome=done）：代码取证完成：NVIC 优先级 USART1=5 / DMA1_Stream0=6、IDLE 路径忙等 g_rx_window_epoch（上限 2000 µs）、epoch 仅由 DMA TC 推进；FIFO 深度假设待日志验证。",
+      "payload": {
+        "node_id": "code_scan",
+        "visit": 1,
+        "outcome": "done",
+        "summary": "代码取证完成：NVIC 优先级 USART1=5 / DMA1_Stream0=6、IDLE 路径忙等 g_rx_window_epoch（上限 2000 µs）、epoch 仅由 DMA TC 推进；FIFO 深度假设待日志验证。",
+        "attempt_id": "att_5f10b4cc15"
+      }
+    },
+    {
+      "seq": 50,
+      "ts": "2026-12-19T18:01:30.257Z",
+      "type": "node.started",
+      "message": "节点 merge_evidence（汇合并行取证结果）开始执行（第 1 次访问）",
+      "payload": {
+        "node_id": "merge_evidence",
+        "type": "join",
+        "visit": 1,
+        "title": "汇合并行取证结果"
+      }
+    },
+    {
+      "seq": 51,
+      "ts": "2026-12-19T18:01:30.257Z",
+      "type": "attempt.completed",
+      "message": "join 尝试完成（合并 2 个分支）",
+      "payload": {
+        "attempt_id": "att_b8f933c3e0",
+        "node_id": "merge_evidence",
+        "outcome": "done",
+        "status": "completed"
+      }
+    },
+    {
+      "seq": 52,
+      "ts": "2026-12-19T18:01:30.257Z",
+      "type": "node.completed",
+      "message": "节点 merge_evidence 完成（join，合并 2 个分支结果）",
+      "payload": {
+        "node_id": "merge_evidence",
+        "visit": 1,
+        "outcome": "done",
+        "summary": "已合并 2 个分支结果",
+        "attempt_id": "att_b8f933c3e0"
+      }
+    },
+    {
+      "seq": 53,
+      "ts": "2026-12-19T18:01:30.257Z",
+      "type": "node.started",
+      "message": "节点 synthesize（综合证据并提交候选根因）开始执行（第 1 次访问）",
+      "payload": {
+        "node_id": "synthesize",
+        "type": "agent",
+        "visit": 1,
+        "title": "综合证据并提交候选根因"
+      }
+    },
+    {
+      "seq": 54,
+      "ts": "2026-12-19T18:01:30.268Z",
+      "type": "attempt.started",
+      "message": "节点 synthesize 第 1 次尝试开始（visit 1）",
+      "payload": {
+        "attempt_id": "att_59838e02cd",
+        "node_id": "synthesize",
+        "index": 1,
+        "attempt": 1,
+        "visit": 1,
+        "max_attempts": 2
+      }
+    },
+    {
+      "seq": 55,
+      "ts": "2026-12-19T18:01:30.293Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "synthesize",
+        "attempt_id": "att_59838e02cd",
+        "summary": "读取 config/uart_config.h（共 55 行，2333 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 56,
+      "ts": "2026-12-19T18:01:30.302Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "synthesize",
+        "attempt_id": "att_59838e02cd",
+        "summary": "读取 logs/field_uart_overflow.log（共 49 行，4546 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 57,
+      "ts": "2026-12-19T18:01:30.314Z",
+      "type": "artifact.created",
+      "message": "工件 art_88ecb0f04f08 已创建：候选根因（synthesize 首轮，待验证）（note，781 bytes）",
+      "payload": {
+        "id": "art_88ecb0f04f08",
+        "kind": "note",
+        "title": "候选根因（synthesize 首轮，待验证）",
+        "media_type": "text/markdown",
+        "sha256": "88ecb0f04f08f49446290ce189f92826d72dc2598219a6611a0692b7d966a32f",
+        "size": 781,
+        "origin_node": "synthesize",
+        "origin_attempt_id": "att_59838e02cd"
+      }
+    },
+    {
+      "seq": 58,
+      "ts": "2026-12-19T18:01:30.314Z",
+      "type": "claim.proposed",
+      "message": "声明 clm_edd0ba8a 入账（finding/supported）：根因是 RX FIFO 深度不足：USART1 的 RX FIFO 只有 16 字节，按 2 Mbaud（10 bit/byte）计算仅能缓冲约 80 µs；日志中 ORE 时 fifo_level…",
+      "payload": {
+        "claim_id": "clm_edd0ba8a",
+        "local_id": "syn-root-v1",
+        "key": "root_cause",
+        "kind": "finding",
+        "status": "supported",
+        "author_node": "synthesize",
+        "author_attempt_id": "att_59838e02cd",
+        "evidence": [
+          {
+            "artifact_id": "art_75d10f0984c9",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_75d10f0984c9",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 59,
+      "ts": "2026-12-19T18:01:30.314Z",
+      "type": "attempt.completed",
+      "message": "尝试 att_59838e02cd 完成（outcome=done）",
+      "payload": {
+        "attempt_id": "att_59838e02cd",
+        "node_id": "synthesize",
+        "attempt": 1,
+        "visit": 1,
+        "outcome": "done",
+        "summary": "提交候选根因（首轮）：RX FIFO 深度不足 → 2 Mbaud 下 16 字节仅约 80 µs；等待独立 verifier 复核。",
+        "status": "completed"
+      }
+    },
+    {
+      "seq": 60,
+      "ts": "2026-12-19T18:01:30.314Z",
+      "type": "node.completed",
+      "message": "节点 synthesize 完成（outcome=done）：提交候选根因（首轮）：RX FIFO 深度不足 → 2 Mbaud 下 16 字节仅约 80 µs；等待独立 verifier 复核。",
+      "payload": {
+        "node_id": "synthesize",
+        "visit": 1,
+        "outcome": "done",
+        "summary": "提交候选根因（首轮）：RX FIFO 深度不足 → 2 Mbaud 下 16 字节仅约 80 µs；等待独立 verifier 复核。",
+        "attempt_id": "att_59838e02cd"
+      }
+    },
+    {
+      "seq": 61,
+      "ts": "2026-12-19T18:01:30.319Z",
+      "type": "node.started",
+      "message": "节点 verify_claims（独立证据复核（verifier））开始执行（第 1 次访问）",
+      "payload": {
+        "node_id": "verify_claims",
+        "type": "agent",
+        "visit": 1,
+        "title": "独立证据复核（verifier）"
+      }
+    },
+    {
+      "seq": 62,
+      "ts": "2026-12-19T18:01:30.353Z",
+      "type": "attempt.started",
+      "message": "节点 verify_claims 第 1 次尝试开始（visit 1）",
+      "payload": {
+        "attempt_id": "att_acf31c3ff6",
+        "node_id": "verify_claims",
+        "index": 1,
+        "attempt": 1,
+        "visit": 1,
+        "max_attempts": 2
+      }
+    },
+    {
+      "seq": 63,
+      "ts": "2026-12-19T18:01:30.437Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "verify_claims",
+        "attempt_id": "att_acf31c3ff6",
+        "summary": "读取 config/uart_config.h（共 55 行，2333 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 64,
+      "ts": "2026-12-19T18:01:30.448Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "verify_claims",
+        "attempt_id": "att_acf31c3ff6",
+        "summary": "读取 src/uart_driver.c（共 209 行，7141 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 65,
+      "ts": "2026-12-19T18:01:30.485Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，31ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 31,
+        "node_id": "verify_claims",
+        "attempt_id": "att_acf31c3ff6",
+        "summary": "读取 src/dma.c（共 93 行，2766 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 66,
+      "ts": "2026-12-19T18:01:30.530Z",
+      "type": "artifact.created",
+      "message": "工件 art_412fe887f6c5 已创建（工具产物）：src/app_main.c（source，2216 bytes）",
+      "payload": {
+        "id": "art_412fe887f6c5",
+        "kind": "source",
+        "title": "src/app_main.c",
+        "media_type": "text/x-c",
+        "sha256": "412fe887f6c5cc5bc8efa273dcfee114be1792608d96fda9dd84e3cb854b7a01",
+        "size": 2216,
+        "origin_node": "verify_claims",
+        "origin_attempt_id": "att_acf31c3ff6"
+      }
+    },
+    {
+      "seq": 67,
+      "ts": "2026-12-19T18:01:30.534Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "verify_claims",
+        "attempt_id": "att_acf31c3ff6",
+        "summary": "读取 src/app_main.c（共 76 行，2216 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 68,
+      "ts": "2026-12-19T18:01:30.546Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "verify_claims",
+        "attempt_id": "att_acf31c3ff6",
+        "summary": "读取 include/uart.h（共 65 行，2151 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 69,
+      "ts": "2026-12-19T18:01:30.554Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "verify_claims",
+        "attempt_id": "att_acf31c3ff6",
+        "summary": "读取 logs/field_uart_overflow.log（共 49 行，4546 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 70,
+      "ts": "2026-12-19T18:01:30.566Z",
+      "type": "artifact.created",
+      "message": "工件 art_6fe141dbdb24 已创建：独立验证意见 — 第 1 轮（verify_claims）（note，4372 bytes）",
+      "payload": {
+        "id": "art_6fe141dbdb24",
+        "kind": "note",
+        "title": "独立验证意见 — 第 1 轮（verify_claims）",
+        "media_type": "text/markdown",
+        "sha256": "6fe141dbdb2472974d1ac2faa1fb11023049d0b04352c8275d3d00403b42aa26",
+        "size": 4372,
+        "origin_node": "verify_claims",
+        "origin_attempt_id": "att_acf31c3ff6"
+      }
+    },
+    {
+      "seq": 71,
+      "ts": "2026-12-19T18:01:30.567Z",
+      "type": "claim.verified",
+      "message": "声明 clm_11055aac 通过独立验证（verify_claims）",
+      "payload": {
+        "claim_id": "clm_11055aac",
+        "key": "baud_integrity",
+        "node_id": "verify_claims",
+        "reason": "通过：100 MHz/(16×3.125)=2.000 Mbaud 的算式与 BRR=0x0032 一致；日志 104 s 统计 fe=0、ne=0。claim 已明确这是配置计算 + 错误计数，不是仪器实测。"
+      }
+    },
+    {
+      "seq": 72,
+      "ts": "2026-12-19T18:01:30.567Z",
+      "type": "claim.verified",
+      "message": "声明 clm_0e1e2555 通过独立验证（verify_claims）",
+      "payload": {
+        "claim_id": "clm_0e1e2555",
+        "key": "drop_correlation",
+        "node_id": "verify_claims",
+        "reason": "通过：日志三个窗口均呈 idle_commit→idle_wait_tc_timeout→ore_detected→frame_drop 的顺序；ore=3、idle_tc_waits=3、idle_wait_tc_timeouts=3、dropped=20 与 7/6/7=20 闭合。"
+      }
+    },
+    {
+      "seq": 73,
+      "ts": "2026-12-19T18:01:30.567Z",
+      "type": "claim.verified",
+      "message": "声明 clm_65876c67 通过独立验证（verify_claims）",
+      "payload": {
+        "claim_id": "clm_65876c67",
+        "key": "fifo_refuted",
+        "node_id": "verify_claims",
+        "reason": "通过：idle_commit 入口 fifo=3/2/4 与 ore==idle_wait_tc_timeouts==3 的引文一致；FIFO 入口未满，FIFO 深度不足不能解释。"
+      }
+    },
+    {
+      "seq": 74,
+      "ts": "2026-12-19T18:01:30.567Z",
+      "type": "claim.verified",
+      "message": "声明 clm_79d631fc 通过独立验证（verify_claims）",
+      "payload": {
+        "claim_id": "clm_79d631fc",
+        "key": "ore_clear_latency",
+        "node_id": "verify_claims",
+        "reason": "通过：ore_deferred(eie=0 pending=ore)、flash_log_flush、ore_cleared(after_us=28000/29000/30000, source=main_loop) 的引文一致；ORE 清除确实被延迟到主循环。"
+      }
+    },
+    {
+      "seq": 75,
+      "ts": "2026-12-19T18:01:30.567Z",
+      "type": "claim.verified",
+      "message": "声明 clm_fa5b0dfe 通过独立验证（verify_claims）",
+      "payload": {
+        "claim_id": "clm_fa5b0dfe",
+        "key": "isr_priority",
+        "node_id": "verify_claims",
+        "reason": "通过：独立读取 uart_driver.c 的 NVIC 两行与 config 的 UART_IRQ_PRIO=5U / UART_DMA_RX_IRQ_PRIO=6U 一致；Cortex-M 数值越小优先级越高，USART1 可抢占 DMA1_Stream0。"
+      }
+    },
+    {
+      "seq": 76,
+      "ts": "2026-12-19T18:01:30.567Z",
+      "type": "claim.verified",
+      "message": "声明 clm_0b64f41c 通过独立验证（verify_claims）",
+      "payload": {
+        "claim_id": "clm_0b64f41c",
+        "key": "idle_busy_wait",
+        "node_id": "verify_claims",
+        "reason": "通过：while 循环等待 g_rx_window_epoch 变化、超时上限 UART_TC_SETTLE_TIMEOUT_US=2000 µs，超时分支累加 idle_wait_tc_timeouts 并 return；与日志 elapsed_us≈1.9 ms 相互印证。"
+      }
+    },
+    {
+      "seq": 77,
+      "ts": "2026-12-19T18:01:30.567Z",
+      "type": "claim.verified",
+      "message": "声明 clm_d4234dd9 通过独立验证（verify_claims）",
+      "payload": {
+        "claim_id": "clm_d4234dd9",
+        "key": "dma_epoch",
+        "node_id": "verify_claims",
+        "reason": "通过：dma.c 中 g_rx_window_epoch++ 只在 uart_rx_close_window()（DMA1_Stream0_IRQHandler 的 TC 分支调用）内，与 uart_driver.c 的等待方构成优先级反转。"
+      }
+    },
+    {
+      "seq": 78,
+      "ts": "2026-12-19T18:01:30.567Z",
+      "type": "claim.rejected",
+      "message": "声明 clm_edd0ba8a 被拒绝（verify_claims）",
+      "payload": {
+        "claim_id": "clm_edd0ba8a",
+        "key": "root_cause",
+        "node_id": "verify_claims",
+        "reason": "拒绝：该结论只引用了“FIFO 为 16 字节”的配置和 ore_detected 时 fifo_level=16，属于超出证据的归因。现场日志显示 3 个异常窗口的 idle_commit 入口 FIFO 水位仅 3/2/4 字节（远未满），且 ore=3 与 idle_wait_tc_timeouts=3 一一对应、fe=0、ne=0；FIFO 是在 idle_wait_tc 超时（约 1.9 ms、normal 模式 DMA 已在 TC 后停止）期间才升到 16。应改为：USART1_IRQHandler（优先级 5）忙等仅由 DMA1_Stream0_IRQHandler（优先级 6）推进的 g_rx_window_epoch，造成优先级反转与 RX FIFO 溢出；并给出源码 + 日志证据。",
+        "downgraded": false,
+        "previous_status": "supported"
+      }
+    },
+    {
+      "seq": 79,
+      "ts": "2026-12-19T18:01:30.567Z",
+      "type": "claim.rejected",
+      "message": "声明 clm_ba4bbb12 被拒绝（verify_claims）",
+      "payload": {
+        "claim_id": "clm_ba4bbb12",
+        "key": "fifo_depth",
+        "node_id": "verify_claims",
+        "reason": "拒绝该假设：日志显示 3 个异常窗口 idle_commit 入口 FIFO 仅 3/2/4 字节（远未满），FIFO 是在 idle_wait_tc 超时停流后才升到 16，且 ore=3 与 idle_wait_tc_timeouts=3 一一对应、fe=0、ne=0；FIFO 深度不足不能解释，不应升级为事实。",
+        "downgraded": false,
+        "previous_status": "hypothesis"
+      }
+    },
+    {
+      "seq": 80,
+      "ts": "2026-12-19T18:01:30.567Z",
+      "type": "attempt.completed",
+      "message": "尝试 att_acf31c3ff6 完成（outcome=needs_rework）",
+      "payload": {
+        "attempt_id": "att_acf31c3ff6",
+        "node_id": "verify_claims",
+        "attempt": 1,
+        "visit": 1,
+        "outcome": "needs_rework",
+        "summary": "第 1 轮独立验证：verified 7 条线索、rejected 2 条（错误 root_cause / FIFO 假设）；需返工修订 root_cause。",
+        "status": "completed"
+      }
+    },
+    {
+      "seq": 81,
+      "ts": "2026-12-19T18:01:30.567Z",
+      "type": "node.completed",
+      "message": "节点 verify_claims 完成（outcome=needs_rework）：第 1 轮独立验证：verified 7 条线索、rejected 2 条（错误 root_cause / FIFO 假设）；需返工修订 root_cause。",
+      "payload": {
+        "node_id": "verify_claims",
+        "visit": 1,
+        "outcome": "needs_rework",
+        "summary": "第 1 轮独立验证：verified 7 条线索、rejected 2 条（错误 root_cause / FIFO 假设）；需返工修订 root_cause。",
+        "attempt_id": "att_acf31c3ff6"
+      }
+    },
+    {
+      "seq": 82,
+      "ts": "2026-12-19T18:01:30.573Z",
+      "type": "node.started",
+      "message": "节点 synthesize（综合证据并提交候选根因）开始执行（第 2 次访问）",
+      "payload": {
+        "node_id": "synthesize",
+        "type": "agent",
+        "visit": 2,
+        "title": "综合证据并提交候选根因"
+      }
+    },
+    {
+      "seq": 83,
+      "ts": "2026-12-19T18:01:30.581Z",
+      "type": "attempt.started",
+      "message": "节点 synthesize 第 1 次尝试开始（visit 2）",
+      "payload": {
+        "attempt_id": "att_aa513ab4be",
+        "node_id": "synthesize",
+        "index": 2,
+        "attempt": 1,
+        "visit": 2,
+        "max_attempts": 2
+      }
+    },
+    {
+      "seq": 84,
+      "ts": "2026-12-19T18:01:30.605Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "synthesize",
+        "attempt_id": "att_aa513ab4be",
+        "summary": "读取 config/uart_config.h（共 55 行，2333 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 85,
+      "ts": "2026-12-19T18:01:30.613Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，15ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 15,
+        "node_id": "synthesize",
+        "attempt_id": "att_aa513ab4be",
+        "summary": "读取 logs/field_uart_overflow.log（共 49 行，4546 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 86,
+      "ts": "2026-12-19T18:01:30.625Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "synthesize",
+        "attempt_id": "att_aa513ab4be",
+        "summary": "读取 src/uart_driver.c（共 209 行，7141 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 87,
+      "ts": "2026-12-19T18:01:30.636Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "synthesize",
+        "attempt_id": "att_aa513ab4be",
+        "summary": "读取 src/dma.c（共 93 行，2766 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 88,
+      "ts": "2026-12-19T18:01:30.656Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，16ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 16,
+        "node_id": "synthesize",
+        "attempt_id": "att_aa513ab4be",
+        "summary": "读取 src/app_main.c（共 76 行，2216 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 89,
+      "ts": "2026-12-19T18:01:30.673Z",
+      "type": "artifact.created",
+      "message": "工件 art_72f6b7897b2f 已创建：根因修订说明（synthesize，第 2 次访问）（note，2750 bytes）",
+      "payload": {
+        "id": "art_72f6b7897b2f",
+        "kind": "note",
+        "title": "根因修订说明（synthesize，第 2 次访问）",
+        "media_type": "text/markdown",
+        "sha256": "72f6b7897b2f613c2472b75e00467b8a422de8f1cc5cf9ef63150d7616eac45c",
+        "size": 2750,
+        "origin_node": "synthesize",
+        "origin_attempt_id": "att_aa513ab4be"
+      }
+    },
+    {
+      "seq": 90,
+      "ts": "2026-12-19T18:01:30.673Z",
+      "type": "claim.proposed",
+      "message": "声明 clm_864f1ed9 入账（finding/supported）：根因是 USART1 IDLE 收尾路径的优先级反转忙等：USART1_IRQHandler（NVIC 优先级 5）在 uart_rx_commit_tail() 中等待 g_rx_window_e…",
+      "payload": {
+        "claim_id": "clm_864f1ed9",
+        "local_id": "syn-root-revised",
+        "key": "root_cause",
+        "kind": "finding",
+        "status": "supported",
+        "author_node": "synthesize",
+        "author_attempt_id": "att_aa513ab4be",
+        "evidence": [
+          {
+            "artifact_id": "art_238bb3ce4b23",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_238bb3ce4b23",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_a2d9fd304dcf",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_238bb3ce4b23",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_75d10f0984c9",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_75d10f0984c9",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 91,
+      "ts": "2026-12-19T18:01:30.673Z",
+      "type": "claim.proposed",
+      "message": "声明 clm_ff71611e 入账（finding/supported）：放大因素：ORE 未在 USART1_IRQHandler 内清除，而是屏蔽 EIE 并置 pending；主循环 uart_service_errors() 排在 flash_log_flush(…",
+      "payload": {
+        "claim_id": "clm_ff71611e",
+        "local_id": "syn-ore-revised",
+        "key": "contributing_ore",
+        "kind": "finding",
+        "status": "supported",
+        "author_node": "synthesize",
+        "author_attempt_id": "att_aa513ab4be",
+        "evidence": [
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_238bb3ce4b23",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_412fe887f6c5",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_238bb3ce4b23",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          },
+          {
+            "artifact_id": "art_e0790f6843f8",
+            "state": "grounded"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 92,
+      "ts": "2026-12-19T18:01:30.673Z",
+      "type": "attempt.completed",
+      "message": "尝试 att_aa513ab4be 完成（outcome=done）",
+      "payload": {
+        "attempt_id": "att_aa513ab4be",
+        "node_id": "synthesize",
+        "attempt": 1,
+        "visit": 2,
+        "outcome": "done",
+        "summary": "回应 verifier 退回并修订根因：USART1 IDLE 路径优先级反转忙等（USART1 prio 5 等 DMA prio 6 的 epoch）→ RX FIFO 溢出；提交 root_cause 与 contributing_ore 待独立验证。",
+        "status": "completed"
+      }
+    },
+    {
+      "seq": 93,
+      "ts": "2026-12-19T18:01:30.673Z",
+      "type": "node.completed",
+      "message": "节点 synthesize 完成（outcome=done）：回应 verifier 退回并修订根因：USART1 IDLE 路径优先级反转忙等（USART1 prio 5 等 DMA prio 6 的 epoch）→ RX FIFO 溢出；提交 root_cause 与 contributing_…",
+      "payload": {
+        "node_id": "synthesize",
+        "visit": 2,
+        "outcome": "done",
+        "summary": "回应 verifier 退回并修订根因：USART1 IDLE 路径优先级反转忙等（USART1 prio 5 等 DMA prio 6 的 epoch）→ RX FIFO 溢出；提交 root_cause 与 contributing_ore 待独立验证。",
+        "attempt_id": "att_aa513ab4be"
+      }
+    },
+    {
+      "seq": 94,
+      "ts": "2026-12-19T18:01:30.679Z",
+      "type": "node.started",
+      "message": "节点 verify_claims（独立证据复核（verifier））开始执行（第 2 次访问）",
+      "payload": {
+        "node_id": "verify_claims",
+        "type": "agent",
+        "visit": 2,
+        "title": "独立证据复核（verifier）"
+      }
+    },
+    {
+      "seq": 95,
+      "ts": "2026-12-19T18:01:30.729Z",
+      "type": "attempt.started",
+      "message": "节点 verify_claims 第 1 次尝试开始（visit 2）",
+      "payload": {
+        "attempt_id": "att_eeaa7269a7",
+        "node_id": "verify_claims",
+        "index": 2,
+        "attempt": 1,
+        "visit": 2,
+        "max_attempts": 2
+      }
+    },
+    {
+      "seq": 96,
+      "ts": "2026-12-19T18:01:30.740Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "verify_claims",
+        "attempt_id": "att_eeaa7269a7",
+        "summary": "读取 config/uart_config.h（共 55 行，2333 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 97,
+      "ts": "2026-12-19T18:01:30.751Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "verify_claims",
+        "attempt_id": "att_eeaa7269a7",
+        "summary": "读取 src/uart_driver.c（共 209 行，7141 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 98,
+      "ts": "2026-12-19T18:01:30.762Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "verify_claims",
+        "attempt_id": "att_eeaa7269a7",
+        "summary": "读取 src/dma.c（共 93 行，2766 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 99,
+      "ts": "2026-12-19T18:01:30.791Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，14ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 14,
+        "node_id": "verify_claims",
+        "attempt_id": "att_eeaa7269a7",
+        "summary": "读取 src/app_main.c（共 76 行，2216 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 100,
+      "ts": "2026-12-19T18:01:30.802Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，15ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 15,
+        "node_id": "verify_claims",
+        "attempt_id": "att_eeaa7269a7",
+        "summary": "读取 include/uart.h（共 65 行，2151 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 101,
+      "ts": "2026-12-19T18:01:30.813Z",
+      "type": "capability.called",
+      "message": "Agent 调用能力 mcp:firmware/repo.read（成功，0ms）",
+      "payload": {
+        "capability": "mcp:firmware/repo.read",
+        "ok": true,
+        "duration_ms": 0,
+        "node_id": "verify_claims",
+        "attempt_id": "att_eeaa7269a7",
+        "summary": "读取 logs/field_uart_overflow.log（共 49 行，4546 字节）",
+        "error": null
+      }
+    },
+    {
+      "seq": 102,
+      "ts": "2026-12-19T18:01:30.828Z",
+      "type": "artifact.created",
+      "message": "工件 art_f1767e2d25d3 已创建：独立验证意见 — 第 2 轮（verify_claims）（note，1590 bytes）",
+      "payload": {
+        "id": "art_f1767e2d25d3",
+        "kind": "note",
+        "title": "独立验证意见 — 第 2 轮（verify_claims）",
+        "media_type": "text/markdown",
+        "sha256": "f1767e2d25d35dfcb39e80d8a3d95bccfd8216f956d6614d928ada6855226a7b",
+        "size": 1590,
+        "origin_node": "verify_claims",
+        "origin_attempt_id": "att_eeaa7269a7"
+      }
+    },
+    {
+      "seq": 103,
+      "ts": "2026-12-19T18:01:30.828Z",
+      "type": "claim.verified",
+      "message": "声明 clm_864f1ed9 通过独立验证（verify_claims）",
+      "payload": {
+        "claim_id": "clm_864f1ed9",
+        "key": "root_cause",
+        "node_id": "verify_claims",
+        "reason": "通过：独立复核了优先级 5/6、uart_rx_commit_tail() 忙等 g_rx_window_epoch（上限 2000 µs）、dma.c 中 epoch 仅在 uart_rx_close_window() 递增、normal 模式 TC 后停 DMA；日志 3 次 idle_wait_tc_timeout 后紧跟 ore/frame_drop、ore==idle_wait_tc_timeouts==3、入口 fifo=2–4 未满。该结论同时解释偶发（高优先级 TIM6 ISR 使 TC 与 IDLE 同时挂起）与成簇丢帧（约 2 ms 停流 ≈ 6–7 帧），未发现未解释的冲突证据。"
+      }
+    },
+    {
+      "seq": 104,
+      "ts": "2026-12-19T18:01:30.828Z",
+      "type": "claim.verified",
+      "message": "声明 clm_ff71611e 通过独立验证（verify_claims）",
+      "payload": {
+        "claim_id": "clm_ff71611e",
+        "key": "contributing_ore",
+        "node_id": "verify_claims",
+        "reason": "通过：USART1_IRQHandler 的 ORE 分支只屏蔽 EIE、置 pending（未清 ORE）；app_main.c 的循环里 uart_service_errors() 排在 flash_log_flush() 之后，内部才 ICR.ORECF + RQR.RXFRQ + 重同步；日志 ore_deferred→flash_log_flush→ore_cleared(source=main_loop, after_us=28000/29000/30000) 相互印证。属于放大因素。"
+      }
+    },
+    {
+      "seq": 105,
+      "ts": "2026-12-19T18:01:30.828Z",
+      "type": "attempt.completed",
+      "message": "尝试 att_eeaa7269a7 完成（outcome=verified）",
+      "payload": {
+        "attempt_id": "att_eeaa7269a7",
+        "node_id": "verify_claims",
+        "attempt": 1,
+        "visit": 2,
+        "outcome": "verified",
+        "summary": "第 2 轮独立验证：root_cause 已 verified（累计 verified 9 条）；证据链闭合，放行人工审批。",
+        "status": "completed"
+      }
+    },
+    {
+      "seq": 106,
+      "ts": "2026-12-19T18:01:30.828Z",
+      "type": "node.completed",
+      "message": "节点 verify_claims 完成（outcome=verified）：第 2 轮独立验证：root_cause 已 verified（累计 verified 9 条）；证据链闭合，放行人工审批。",
+      "payload": {
+        "node_id": "verify_claims",
+        "visit": 2,
+        "outcome": "verified",
+        "summary": "第 2 轮独立验证：root_cause 已 verified（累计 verified 9 条）；证据链闭合，放行人工审批。",
+        "attempt_id": "att_eeaa7269a7"
+      }
+    },
+    {
+      "seq": 107,
+      "ts": "2026-12-19T18:01:30.835Z",
+      "type": "node.started",
+      "message": "节点 review_gate（人工审批证据链与根因）开始执行（第 1 次访问）",
+      "payload": {
+        "node_id": "review_gate",
+        "type": "human_gate",
+        "visit": 1,
+        "title": "人工审批证据链与根因"
+      }
+    },
+    {
+      "seq": 108,
+      "ts": "2026-12-19T18:01:30.835Z",
+      "type": "node.waiting_human",
+      "message": "节点 review_gate 等待人工决策（2 个选项）",
+      "payload": {
+        "node_id": "review_gate",
+        "blocker_id": "blk_e08e00049a",
+        "prompt": "请审阅证据账本与根因后做出决定（查看左侧/右侧的 claims 与 artifacts 更完整）：\n- 批准（approve）：认可已验证的证据链与根因，进入 report 生成最终报告（报告只引用 verified 事实）；\n- 退回（reject）：回到 synthesize 修订，请在意见中写明还缺哪条证据或哪条结论需要收窄。\n\n当前候选根因（仅当证据账本中已标记 verified 才可作为事实）：\n根因是 USART1 IDLE 收尾路径的优先级反转忙等：USART1_IRQHandler（NVIC 优先级 5）在 uart_rx_commit_tail() 中等待 g_rx_window_epoch 变化（上限 UART_TC_SETTLE_TIMEOUT_US=2000 µs），而该 epoch 只由优先级 6 的 DMA1_Stream0_IRQHandler 在 uart_rx_close_window() 中递增；USART1 ISR 抢占 DMA ISR 后 TC 处理无法运行，忙等必然超时。normal 模式 DMA 在 TC 后停止，16 字节 FIFO 约 80 µs 即满，约 1.9–2 ms 的停流窗口造成 ORE 并连续丢失 6–7 帧（日志 3 次 idle_commit→idle_wait_tc_timeout→ore_detected→frame_drop，ore=3 与 idle_wait_tc_timeouts=3 一致）。\n\n提示：被 verifier 拒绝的假设（如“FIFO 深度不足”）只能出现在报告的“已排除”区，不能当事实引用。\n场景：normal；验证轮次：2。\n",
+        "options": [
+          {
+            "id": "approve",
+            "label": "批准并生成报告",
+            "description": "认可已验证的证据链与根因，进入最终报告。"
+          },
+          {
+            "id": "reject",
+            "label": "退回补充证据",
+            "description": "回到 synthesize 修订；请在意见中写明问题，意见会进入后续上下文。"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 109,
+      "ts": "2026-12-19T18:01:30.835Z",
+      "type": "blocker.opened",
+      "message": "阻塞：人工审批：人工审批证据链与根因",
+      "payload": {
+        "blocker_id": "blk_e08e00049a",
+        "kind": "human_gate",
+        "node_id": "review_gate",
+        "title": "人工审批：人工审批证据链与根因",
+        "message": "请审阅证据账本与根因后做出决定（查看左侧/右侧的 claims 与 artifacts 更完整）：\n- 批准（approve）：认可已验证的证据链与根因，进入 report 生成最终报告（报告只引用 verified 事实）；\n- 退回（reject）：回到 synthesize 修订，请在意见中写明还缺哪条证据或哪条结论需要收窄。\n\n当前候选根因（仅当证据账本中已标记 verified 才可作为事实）：\n根因是 USART1 IDLE 收尾路径的优先级反转忙等：USART1_IRQHandler（NVIC 优先级 5）在 uart_rx_commit_tail() 中等待 g_rx_window_epoch 变化（上限 UART_TC_SETTLE_TIMEOUT_US=2000 µs），而该 epoch 只由优先级 6 的 DMA1_Stream0_IRQHandler 在 uart_rx_close_window() 中递增；USART1 ISR 抢占 DMA ISR 后 TC 处理无法运行，忙等必然超时。normal 模式 DMA 在 TC 后停止，16 字节 FIFO 约 80 µs 即满，约 1.9–2 ms 的停流窗口造成 ORE 并连续丢失 6–7 帧（日志 3 次 idle_commit→idle_wait_tc_timeout→ore_detected→frame_drop，ore=3 与 idle_wait_tc_timeouts=3 一致）。\n\n提示：被 verifier 拒绝的假设（如“FIFO 深度不足”）只能出现在报告的“已排除”区，不能当事实引用。\n场景：normal；验证轮次：2。\n",
+        "options": [
+          {
+            "id": "approve",
+            "label": "批准并生成报告",
+            "description": "认可已验证的证据链与根因，进入最终报告。"
+          },
+          {
+            "id": "reject",
+            "label": "退回补充证据",
+            "description": "回到 synthesize 修订；请在意见中写明问题，意见会进入后续上下文。"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 110,
+      "ts": "2026-12-19T18:01:30.835Z",
+      "type": "run.status_changed",
+      "message": "等待人工审批",
+      "payload": {
+        "from": "running",
+        "to": "blocked"
+      }
+    },
+    {
+      "seq": 111,
+      "ts": "2026-12-19T18:01:30.968Z",
+      "type": "decision.recorded",
+      "message": "人工决策：review_gate → approve（证据链与日志时间线一致，批准生成报告。）",
+      "payload": {
+        "decision_id": "dec_21dd0411",
+        "blocker_id": "blk_e08e00049a",
+        "node_id": "review_gate",
+        "decision": "approve",
+        "comment": "证据链与日志时间线一致，批准生成报告。"
+      }
+    },
+    {
+      "seq": 112,
+      "ts": "2026-12-19T18:01:30.968Z",
+      "type": "blocker.resolved",
+      "message": "阻塞已解除：人工审批：人工审批证据链与根因",
+      "payload": {
+        "blocker_id": "blk_e08e00049a",
+        "kind": "human_gate",
+        "resolution": {
+          "decision": "approve",
+          "comment": "证据链与日志时间线一致，批准生成报告。",
+          "resolved_by": "developer"
+        }
+      }
+    },
+    {
+      "seq": 113,
+      "ts": "2026-12-19T18:01:30.969Z",
+      "type": "attempt.completed",
+      "message": "人工门尝试完成（decision=approve）",
+      "payload": {
+        "attempt_id": "att_0708fcc7ec",
+        "node_id": "review_gate",
+        "outcome": "approve",
+        "status": "completed"
+      }
+    },
+    {
+      "seq": 114,
+      "ts": "2026-12-19T18:01:30.969Z",
+      "type": "node.completed",
+      "message": "节点 review_gate 完成（人工决策 approve）",
+      "payload": {
+        "node_id": "review_gate",
+        "visit": 1,
+        "outcome": "approve",
+        "summary": "证据链与日志时间线一致，批准生成报告。",
+        "attempt_id": "att_0708fcc7ec"
+      }
+    },
+    {
+      "seq": 115,
+      "ts": "2026-12-19T18:01:30.969Z",
+      "type": "run.status_changed",
+      "message": "人工决策 approve 已记录，继续执行",
+      "payload": {
+        "from": "blocked",
+        "to": "running"
+      }
+    },
+    {
+      "seq": 116,
+      "ts": "2026-12-19T18:01:30.991Z",
+      "type": "node.started",
+      "message": "节点 report（生成根因分析报告）开始执行（第 1 次访问）",
+      "payload": {
+        "node_id": "report",
+        "type": "agent",
+        "visit": 1,
+        "title": "生成根因分析报告"
+      }
+    },
+    {
+      "seq": 117,
+      "ts": "2026-12-19T18:01:31.002Z",
+      "type": "attempt.started",
+      "message": "节点 report 第 1 次尝试开始（visit 1）",
+      "payload": {
+        "attempt_id": "att_f3a6e9859e",
+        "node_id": "report",
+        "index": 1,
+        "attempt": 1,
+        "visit": 1,
+        "max_attempts": 2
+      }
+    },
+    {
+      "seq": 118,
+      "ts": "2026-12-19T18:01:31.035Z",
+      "type": "artifact.created",
+      "message": "工件 art_55944c9a27f9 已创建：Issue #247 根因分析报告（firmware-defect-triage）（report，20212 bytes）",
+      "payload": {
+        "id": "art_55944c9a27f9",
+        "kind": "report",
+        "title": "Issue #247 根因分析报告（firmware-defect-triage）",
+        "media_type": "text/markdown",
+        "sha256": "55944c9a27f9dd13f1aaf60a901f567612d6cafef6f208141a603921e0de9240",
+        "size": 20212,
+        "origin_node": "report",
+        "origin_attempt_id": "att_f3a6e9859e"
+      }
+    },
+    {
+      "seq": 119,
+      "ts": "2026-12-19T18:01:31.035Z",
+      "type": "attempt.completed",
+      "message": "尝试 att_f3a6e9859e 完成（outcome=done）",
+      "payload": {
+        "attempt_id": "att_f3a6e9859e",
+        "node_id": "report",
+        "attempt": 1,
+        "visit": 1,
+        "outcome": "done",
+        "summary": "已生成 Issue #247 根因报告：USART1 IDLE 收尾路径优先级反转忙等导致 RX FIFO 溢出；引用 9 条 verified claim，列出 2 条被拒假设（仅作已排除记录）。",
+        "status": "completed"
+      }
+    },
+    {
+      "seq": 120,
+      "ts": "2026-12-19T18:01:31.036Z",
+      "type": "node.completed",
+      "message": "节点 report 完成（outcome=done）：已生成 Issue #247 根因报告：USART1 IDLE 收尾路径优先级反转忙等导致 RX FIFO 溢出；引用 9 条 verified claim，列出 2 条被拒假设（仅作已排除记录）。",
+      "payload": {
+        "node_id": "report",
+        "visit": 1,
+        "outcome": "done",
+        "summary": "已生成 Issue #247 根因报告：USART1 IDLE 收尾路径优先级反转忙等导致 RX FIFO 溢出；引用 9 条 verified claim，列出 2 条被拒假设（仅作已排除记录）。",
+        "attempt_id": "att_f3a6e9859e"
+      }
+    },
+    {
+      "seq": 121,
+      "ts": "2026-12-19T18:01:31.044Z",
+      "type": "node.started",
+      "message": "节点 finish（完成）开始执行（第 1 次访问）",
+      "payload": {
+        "node_id": "finish",
+        "type": "end",
+        "visit": 1,
+        "title": "完成"
+      }
+    },
+    {
+      "seq": 122,
+      "ts": "2026-12-19T18:01:31.044Z",
+      "type": "node.completed",
+      "message": "节点 finish 完成（end），工作流结算",
+      "payload": {
+        "node_id": "finish",
+        "visit": 1,
+        "outcome": "done",
+        "summary": "Issue #247 根因分析完成（scenario=normal）：证据经独立验证与人工审批，报告已生成。"
+      }
+    },
+    {
+      "seq": 123,
+      "ts": "2026-12-19T18:01:31.044Z",
+      "type": "run.status_changed",
+      "message": "运行完成",
+      "payload": {
+        "from": "running",
+        "to": "completed"
+      }
+    },
+    {
+      "seq": 124,
+      "ts": "2026-12-19T18:01:31.044Z",
+      "type": "run.completed",
+      "message": "运行完成：Issue #247 根因分析完成（scenario=normal）：证据经独立验证与人工审批，报告已生成。",
+      "payload": {
+        "run_id": "run_91ccccfa8f83",
+        "summary": "Issue #247 根因分析完成（scenario=normal）：证据经独立验证与人工审批，报告已生成。",
+        "outcome": "completed"
+      }
+    }
+  ],
+  "last_seq": 124
+}
